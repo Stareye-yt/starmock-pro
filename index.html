@@ -439,6 +439,15 @@
   var PROFILE_KEY = "starmock_user_profile_v1";
   var PHOTO_KEY = "starmock_profile_photo_v1";
   var LANG_PREF_KEY = "starmock_default_lang_v1";
+  var OWNER_UID_KEY = "starmock_cloud_owner_uid_v1";
+  var IDB_NAME = "StarMockProDB";
+  var IDB_STORE = "questionBanks";
+  var PRESERVED_DEVICE_KEYS = {
+    "starmock_theme_mode_v45": true,
+    "cbt_dark_mode": true,
+    "starmock_cloud_config_v1": true,
+    "starmock_cloud_autosync_v1": true
+  };
 
   try {
     var theme = (localStorage.getItem("starmock_theme_mode_v45") || "").toLowerCase();
@@ -537,6 +546,65 @@
     if (btnResendLink && !resendCooldownTimer) btnResendLink.disabled = disabled;
   }
 
+  function clearLocalStorageUserData() {
+    try {
+      if (window.localStorage) {
+        var toDel = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (!k || PRESERVED_DEVICE_KEYS[k]) continue;
+          if (/^(?:cbt_|starmock_|v40_|v42_|v44_|sp_)/.test(k)) {
+            toDel.push(k);
+          }
+        }
+        toDel.forEach(function(k) { localStorage.removeItem(k); });
+      }
+      if (window.sessionStorage) sessionStorage.clear();
+    } catch (e) {}
+  }
+
+  function clearIdbUserBanks() {
+    return new Promise(function(resolve) {
+      try {
+        if (!window.indexedDB) { resolve(); return; }
+        var req = window.indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function(ev) {
+          var db = ev.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = function() {
+          var db = req.result;
+          try {
+            if (!db.objectStoreNames.contains(IDB_STORE)) { db.close(); resolve(); return; }
+            var tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).clear();
+            tx.oncomplete = function() { db.close(); resolve(); };
+            tx.onerror = function() { db.close(); resolve(); };
+          } catch (err) { db.close(); resolve(); }
+        };
+        req.onerror = function() { resolve(); };
+      } catch (e) { resolve(); }
+    });
+  }
+
+  async function clearAllBrowserUserDataForSwitch() {
+    clearLocalStorageUserData();
+    await clearIdbUserBanks();
+    pendingPhotoDataUrl = "";
+  }
+
+  async function ensureBrowserOwnerIsolation(userId) {
+    if (!userId) return;
+    var prevUid = "";
+    try { prevUid = localStorage.getItem(OWNER_UID_KEY) || ""; } catch (e) {}
+    var lp = readLocalProfile();
+    var profUid = (lp && lp.userId) ? String(lp.userId) : "";
+    if ((prevUid && prevUid !== userId) || (profUid && profUid !== userId)) {
+      await clearAllBrowserUserDataForSwitch();
+    }
+    try { localStorage.setItem(OWNER_UID_KEY, userId); } catch (e) {}
+  }
+
   function readLocalProfile() {
     try {
       var raw = localStorage.getItem(PROFILE_KEY);
@@ -632,6 +700,9 @@
   });
 
   async function unlockAndMountApp(user) {
+    if (user && user.id) {
+      await ensureBrowserOwnerIsolation(user.id);
+    }
     // Sync user_metadata profile into localStorage if localStorage was empty on a new device
     var meta = (user && user.user_metadata) ? user.user_metadata : {};
     if (meta.profile_completed && meta.first_name) {
@@ -729,6 +800,7 @@
         if (res.error) throw res.error;
         if (res.data && res.data.session && res.data.user) {
           showResendBox(false);
+          await ensureBrowserOwnerIsolation(res.data.user.id);
           openProfileSetupStep(res.data.user);
         } else {
           showResendBox(true);
@@ -944,6 +1016,7 @@
   btnRetry.addEventListener("click", boot);
   async function handleGateSignOut() {
     try { await sb.auth.signOut(); } catch (e) {}
+    await clearAllBrowserUserDataForSwitch();
     activeGateUser = null;
     showResendBox(false);
     setStatus("", "");
@@ -952,6 +1025,12 @@
   }
   btnSignOut.addEventListener("click", handleGateSignOut);
   btnPfSignOut.addEventListener("click", handleGateSignOut);
+
+  window.addEventListener("storage", function(ev) {
+    if (ev && ev.key === OWNER_UID_KEY && activeGateUser && ev.newValue && ev.newValue !== activeGateUser.id) {
+      window.location.reload();
+    }
+  });
 
   boot();
 })();
