@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StarMock Pro v5.0 — Sign In &amp; Sign Up</title>
+<title>StarMock Pro v5.0 — AI-Driven Custom CBT Mock Test Engine</title>
+<meta name="description" content="Turn any book, PDF, PYQ sheet, or coaching notes into an authentic bilingual TCS-style CBT mock test with AI. Free multi-device cloud sync, MathJax, SVG diagrams, and deep analytics.">
+<meta property="og:title" content="StarMock Pro v5.0 — AI-Driven Custom CBT Mock Test Engine">
+<meta property="og:description" content="Turn any PDF, book, or notes into timed bilingual CBT mock tests with MathJax, SVG diagrams, mistake tags, and multi-device cloud sync.">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="shortcut icon" href="favicon.png">
@@ -11,73 +15,1414 @@
 <style>
   :root {
     --bg: #f1f5f9;
+    --bg-elev: #e2e8f0;
     --card: #ffffff;
     --border: #cbd5e1;
     --text: #0f172a;
-    --muted: #64748b;
+    --muted: #475569;
+    --muted-soft: #64748b;
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
+    --primary-soft: rgba(37, 99, 235, 0.1);
+    --primary-deep: #1a4f8a;
+    --accent: #0ea5e9;
     --success: #16a34a;
     --success-hover: #15803d;
+    --success-soft: rgba(22, 163, 74, 0.12);
+    --warning: #d97706;
+    --warning-soft: rgba(217, 119, 6, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.12);
+    --purple: #7c3aed;
     --input-bg: #ffffff;
     --sub-bg: #f8fafc;
+    --nav-bg: rgba(255, 255, 255, 0.86);
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 22px 50px rgba(15, 23, 42, 0.22);
+    --hero-grad: radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.14), transparent 46%),
+                 radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.14), transparent 42%),
+                 linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
   }
   body.dark {
     --bg: #0f172a;
+    --bg-elev: #1e293b;
     --card: #1e293b;
     --border: #334155;
     --text: #f8fafc;
-    --muted: #94a3b8;
+    --muted: #cbd5e1;
+    --muted-soft: #94a3b8;
+    --primary-soft: rgba(59, 130, 246, 0.18);
+    --success-soft: rgba(34, 197, 94, 0.16);
+    --warning-soft: rgba(245, 158, 11, 0.16);
+    --danger-soft: rgba(239, 68, 68, 0.18);
     --input-bg: #0f172a;
     --sub-bg: #111827;
+    --nav-bg: rgba(15, 23, 42, 0.86);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+    --hero-grad: radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.26), transparent 46%),
+                 radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.18), transparent 42%),
+                 linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
   }
   body.amoled {
     --bg: #000000;
+    --bg-elev: #111111;
     --card: #080808;
     --border: #262626;
     --text: #f8fafc;
-    --muted: #94a3b8;
+    --muted: #cbd5e1;
+    --muted-soft: #94a3b8;
     --input-bg: #000000;
     --sub-bg: #0d0d0d;
+    --nav-bg: rgba(0, 0, 0, 0.88);
+    --hero-grad: radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.22), transparent 44%),
+                 radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.12), transparent 40%),
+                 linear-gradient(180deg, #000000 0%, #050505 100%);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
     background: var(--bg);
     color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9em;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--primary-soft);
+    color: #2563eb;
+  }
+  body.dark code { color: #60a5fa; }
+
+  /* ===== Scroll Progress Bar (#13) ===== */
+  .scroll-progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 950;
+    background: transparent;
+    pointer-events: none;
+  }
+  .scroll-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 55%, #16a34a 100%);
+    transition: width 0.08s linear;
+  }
+
+  /* ===== Sticky Navbar (#5) ===== */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    line-height: 1.1;
+  }
+  .brand-tag {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted-soft);
+    letter-spacing: 0.25px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 7px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .theme-pill-group {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    background: var(--sub-bg);
+    gap: 1px;
+  }
+  .theme-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted-soft);
+    width: 28px;
+    height: 26px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .theme-btn:hover { color: var(--text); }
+  .theme-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .btn-nav-auth {
+    background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 100%);
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    transition: transform 0.12s, filter 0.15s;
+  }
+  .btn-nav-auth:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .mobile-menu-btn {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-drawer {
+    display: none;
+    border-top: 1px solid var(--border);
+    background: var(--card);
+    padding: 10px 16px 14px;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mobile-drawer.open { display: flex; }
+  .mobile-drawer a {
+    text-decoration: none;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--sub-bg);
+  }
+  .mobile-drawer a:hover { background: var(--primary-soft); color: var(--primary); }
+  .mobile-drawer-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted-soft);
+  }
+
+  /* ===== Layout Helpers ===== */
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  .section {
+    padding: 64px 0;
+  }
+  .section-alt {
+    background: var(--sub-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 36px;
+  }
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  body.dark .section-eyebrow { color: #60a5fa; }
+  .section-title {
+    font-size: clamp(24px, 3.2vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.18;
+    margin-bottom: 10px;
+  }
+  .section-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ===== Generic Buttons ===== */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.12s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .cta-btn:hover { transform: translateY(-1px); }
+  .cta-btn-primary {
+    background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+  }
+  .cta-btn-primary:hover { box-shadow: 0 12px 28px rgba(37, 99, 235, 0.36); }
+  .cta-btn-secondary {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .cta-btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+  .cta-btn-white {
+    background: #ffffff;
+    color: #1a4f8a;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  }
+  .cta-btn-glass {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.36);
+  }
+  .cta-btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: var(--hero-grad);
+    padding: 58px 0 42px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-center {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+  }
+  .hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 4px var(--success-soft);
+  }
+  .hero h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero-grad-text {
+    background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 52%, #0ea5e9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  body.dark .hero-grad-text {
+    background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 60%, #4ade80 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lead {
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 auto 26px;
+    line-height: 1.6;
+  }
+  .hero-cta-row {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .hero-note {
+    font-size: 12.5px;
+    color: var(--muted-soft);
+    font-weight: 600;
+    margin-bottom: 30px;
+  }
+
+  /* ===== Above-the-Fold Capability Highlights Strip (#14) ===== */
+  .cap-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .cap-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 14px;
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  .cap-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .cap-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .cap-lbl {
+    font-size: 11.5px;
+    color: var(--muted-soft);
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+
+  /* ===== Supported Formats & Exam Compatibility Strip (#2) ===== */
+  .compat-band {
+    padding: 26px 0;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+  .compat-label {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted-soft);
+    margin-bottom: 12px;
+  }
+  .badge-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .badge-cloud:last-child { margin-bottom: 0; }
+  .exam-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .format-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  body.dark .format-chip { color: #60a5fa; }
+
+  /* ===== Core Features Grid ===== */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .feat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
     padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s, border-color 0.15s;
+  }
+  .feat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+  .feat-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .feat-card h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .feat-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ===== Interactive CBT Preview Widget (#1) ===== */
+  .cbt-shell {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .cbt-topbar {
+    background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 100%);
+    color: #ffffff;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cbt-topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .cbt-demo-pill {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    font-weight: 700;
+  }
+  .cbt-topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cbt-lang-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 7px;
+    padding: 2px;
+  }
+  .cbt-lang-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .cbt-lang-btn.active {
+    background: #ffffff;
+    color: #1a4f8a;
+  }
+  .cbt-score-pill {
+    background: rgba(0, 0, 0, 0.22);
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .cbt-grid {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+  }
+  .cbt-q-pane {
+    padding: 18px 20px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
+  }
+  .cbt-q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .cbt-q-num {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  body.dark .cbt-q-num { color: #60a5fa; }
+  .cbt-marks {
+    display: inline-flex;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .mark-pos { color: var(--success); background: var(--success-soft); padding: 2px 7px; border-radius: 5px; }
+  .mark-neg { color: var(--danger); background: var(--danger-soft); padding: 2px 7px; border-radius: 5px; }
+  .mark-sec { color: var(--muted); background: var(--sub-bg); border: 1px solid var(--border); padding: 2px 8px; border-radius: 5px; }
+  .cbt-q-text {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .cbt-math-box {
+    display: inline-block;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 16px;
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 12px;
+    margin: 6px 0 12px;
+  }
+  .cbt-svg-wrap {
+    margin: 6px 0 14px;
+    padding: 10px;
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+  }
+  .cbt-svg-wrap svg text { fill: currentColor; }
+  .cbt-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .cbt-opt-btn {
+    text-align: left;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .cbt-opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .cbt-opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .cbt-opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .cbt-opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .cbt-opt-key {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .cbt-sol-box {
+    display: none;
+    background: var(--success-soft);
+    border: 1px solid rgba(22, 163, 74, 0.35);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    line-height: 1.55;
+  }
+  .cbt-sol-box.visible { display: block; }
+  .cbt-footer-actions {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cbt-btn-grp {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .cbt-act-btn {
+    border: 1px solid var(--border);
+    background: var(--sub-bg);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .cbt-act-btn:hover { border-color: var(--primary); }
+  .cbt-act-btn.primary {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .cbt-act-btn.review {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+  }
+  .cbt-act-btn.sol {
+    background: var(--primary-soft);
+    border-color: rgba(37, 99, 235, 0.35);
+    color: var(--primary);
+  }
+  body.dark .cbt-act-btn.sol { color: #60a5fa; }
+  .cbt-side {
+    padding: 16px;
+    background: var(--sub-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .cbt-side-title {
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cbt-palette {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .pal-btn {
+    height: 40px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    position: relative;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-not-answered { background: #dc2626; border-color: #b91c1c; color: #fff; }
+  .pal-btn.st-answered { background: #16a34a; border-color: #15803d; color: #fff; }
+  .pal-btn.st-review { background: #7c3aed; border-color: #6d28d9; color: #fff; }
+  .pal-btn.st-ans-review {
+    background: #7c3aed;
+    border-color: #6d28d9;
+    color: #fff;
+  }
+  .pal-btn.st-ans-review::after {
+    content: "✓";
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    font-size: 10px;
+    color: #4ade80;
+  }
+  .cbt-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; border: 1px solid var(--border); }
+  .cbt-side-note {
+    font-size: 11.5px;
+    color: var(--muted-soft);
+    line-height: 1.45;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  /* ===== 3-Stage Interactive Workflow Tabs (#8) ===== */
+  .wf-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .wf-tab-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .wf-tab-btn:hover { border-color: var(--primary); color: var(--text); }
+  .wf-tab-btn.active {
+    background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+  }
+  .wf-panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .wf-panel.active { display: grid; }
+  .wf-step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 14px;
+  }
+  .wf-step-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .wf-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  body.dark .wf-num { color: #60a5fa; }
+  .wf-visual {
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .wf-mini-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted-soft);
+  }
+  .wf-mini-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+  .wf-mini-dot.r { background: #ef4444; }
+  .wf-mini-dot.y { background: #f59e0b; }
+  .wf-mini-dot.g { background: #22c55e; }
+  .wf-code-snippet {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11.5px;
+    line-height: 1.55;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 12px;
+    overflow-x: auto;
+    color: var(--text);
+  }
+  .wf-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .wf-stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px;
+  }
+  .wf-stat-num { font-size: 20px; font-weight: 900; color: var(--primary); }
+  body.dark .wf-stat-num { color: #60a5fa; }
+  .wf-stat-lbl { font-size: 11.5px; color: var(--muted-soft); font-weight: 600; }
+
+  /* ===== Use-Case Persona Cards (#9) ===== */
+  .persona-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .persona-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .persona-tag {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  body.dark .persona-tag { color: #60a5fa; }
+  .persona-card h3 { font-size: 16.5px; font-weight: 800; }
+  .persona-card p { font-size: 13.5px; color: var(--muted); }
+  .persona-points {
+    list-style: none;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== Comparison Table (#4) ===== */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+  }
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+  }
+  .cmp-table th, .cmp-table td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    vertical-align: top;
+  }
+  .cmp-table tr:last-child td { border-bottom: none; }
+  .cmp-table thead th {
+    background: var(--sub-bg);
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+  }
+  .cmp-table thead th.hl {
+    background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 100%);
+    color: #ffffff;
+  }
+  .cmp-table td.hl {
+    background: var(--primary-soft);
+    font-weight: 700;
+  }
+
+  /* ===== Free AI Generation Limits (#10) ===== */
+  .ai-limits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .ai-limit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 11px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .ai-limit-val {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 5px;
+  }
+  body.dark .ai-limit-val { color: #60a5fa; }
+  .ai-limit-lbl {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ===== Privacy & Cloud Vault Security (#5) ===== */
+  .security-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .sec-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+  }
+  .sec-ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--success-soft);
+    color: var(--success);
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sec-card h3 { font-size: 14.5px; font-weight: 800; margin-bottom: 4px; }
+  .sec-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ===== FAQ Accordion (#3) ===== */
+  .faq-list {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 16px 18px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .faq-q:hover { color: var(--primary); }
+  .faq-chev {
+    font-size: 16px;
+    color: var(--muted-soft);
+    transition: transform 0.18s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-chev { transform: rotate(180deg); color: var(--primary); }
+  .faq-a {
+    display: none;
+    padding: 0 18px 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ===== Developer Section (#7) & Install Tip Pill (#6) ===== */
+  .dev-section-card {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 26px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+  .dev-avatar-lg {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 16px;
+    border: 3px solid var(--primary);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+    background: var(--sub-bg);
+  }
+  .dev-avatar-lg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .dev-name { font-size: 21px; font-weight: 900; margin-bottom: 6px; }
+  .dev-bio {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 18px;
+    line-height: 1.6;
+  }
+  .btn-instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(221, 42, 123, 0.28);
+    transition: transform 0.14s, filter 0.15s;
+  }
+  .btn-instagram:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+  .install-tip-pill {
+    max-width: 760px;
+    margin: 18px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    border: 1px solid rgba(37, 99, 235, 0.28);
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .install-tip-pill img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    flex-shrink: 0;
+  }
+
+  /* ===== Bottom Final CTA Banner (#5) + Share (#12) ===== */
+  .final-cta {
+    background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 55%, #0284c7 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 46px 26px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+  }
+  .final-cta h2 {
+    font-size: clamp(24px, 3.6vw, 34px);
+    font-weight: 900;
+    margin-bottom: 10px;
+    letter-spacing: -0.4px;
+  }
+  .final-cta p {
+    font-size: 15px;
+    opacity: 0.93;
+    max-width: 600px;
+    margin: 0 auto 24px;
+  }
+  .final-cta-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    flex-wrap: wrap;
+  }
+  .share-toast {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    min-height: 18px;
+    color: #bbf7d0;
+  }
+
+  /* ===== Footer ===== */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--card);
+    padding: 24px 0 32px;
+    font-size: 12.5px;
+    color: var(--muted-soft);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-links {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .footer-links a,
+  .footer-links button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 0;
+  }
+  .footer-links a:hover,
+  .footer-links button:hover { color: var(--primary); text-decoration: underline; }
+
+  /* ===== Floating Back-to-Top (#13) ===== */
+  .back-top-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 850;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.2s, transform 0.2s, background 0.15s;
+  }
+  .back-top-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .back-top-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* ===== Popup Auth Modal (#authModalBackdrop) ===== */
+  .auth-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    padding: 18px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+  }
+  .auth-modal-backdrop.open {
+    display: flex;
   }
   .gate-card {
     width: 100%;
     max-width: 470px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
     overflow: hidden;
+    position: relative;
+    margin: auto;
+    animation: modalPop 0.18s ease-out;
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
   .gate-header {
     background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 100%);
     color: #ffffff;
-    padding: 22px 24px;
+    padding: 20px 44px 18px 22px;
     text-align: center;
+    position: relative;
   }
-  .gate-header h1 {
-    font-size: 20px;
+  .gate-header-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    justify-content: center;
+  }
+  .gate-header-brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #fff;
+  }
+  .gate-header h2 {
+    font-size: 19px;
     font-weight: 800;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
   }
   .gate-header p {
-    font-size: 12.5px;
+    font-size: 12px;
     opacity: 0.92;
-    margin-top: 5px;
+    margin-top: 4px;
   }
-  .gate-body {
-    padding: 22px 24px 24px;
+  .modal-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
+  .modal-close-btn:hover { background: rgba(255, 255, 255, 0.26); }
+  .modal-lock-note {
+    display: none;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--warning);
+    margin-top: 8px;
+  }
+  .gate-body { padding: 20px 22px 22px; }
   .status-box {
     display: none;
     padding: 10px 12px;
@@ -92,8 +1437,9 @@
     display: block;
     background: rgba(37, 99, 235, 0.1);
     border-color: rgba(37, 99, 235, 0.35);
-    color: #3b82f6;
+    color: #2563eb;
   }
+  body.dark .status-box.info { color: #60a5fa; }
   .status-box.error {
     display: block;
     background: rgba(239, 68, 68, 0.12);
@@ -106,32 +1452,12 @@
     border-color: rgba(34, 197, 94, 0.4);
     color: #16a34a;
   }
-  .mode-heading {
-    font-size: 16px;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-  .mode-sub {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-bottom: 14px;
-    line-height: 1.45;
-  }
-  .field {
-    margin-bottom: 12px;
-  }
-  .field label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 5px;
-  }
-  .field label .req {
-    color: #ef4444;
-  }
-  .field input,
-  .field select {
+  .mode-heading { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .mode-sub { font-size: 12.5px; color: var(--muted-soft); margin-bottom: 14px; line-height: 1.45; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted-soft); margin-bottom: 5px; }
+  .field label .req { color: #ef4444; }
+  .field input, .field select {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--border);
@@ -141,19 +1467,12 @@
     font-size: 13.5px;
     outline: none;
   }
-  .field input:focus,
-  .field select:focus {
+  .field input:focus, .field select:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
   }
-  .pw-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-  .pw-wrap input {
-    padding-right: 40px;
-  }
+  .pw-wrap { position: relative; display: flex; align-items: center; }
+  .pw-wrap input { padding-right: 40px; }
   .pw-toggle-btn {
     position: absolute;
     right: 8px;
@@ -161,29 +1480,16 @@
     transform: translateY(-50%);
     background: none;
     border: none;
-    color: var(--muted);
+    color: var(--muted-soft);
     cursor: pointer;
     font-size: 15px;
     line-height: 1;
     padding: 4px 5px;
     border-radius: 4px;
   }
-  .pw-toggle-btn:hover {
-    color: var(--text);
-  }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  @media (max-width: 480px) {
-    .grid-2 { grid-template-columns: 1fr; }
-  }
-  .btn-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 6px;
-  }
+  .pw-toggle-btn:hover { color: var(--text); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-row { display: flex; gap: 10px; margin-top: 6px; }
   .btn {
     flex: 1;
     padding: 11px 14px;
@@ -194,42 +1500,15 @@
     cursor: pointer;
     transition: background 0.15s, opacity 0.15s;
   }
-  .btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-  .btn-primary {
-    background: var(--primary);
-    color: #ffffff;
-  }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--primary-hover);
-  }
-  .btn-success {
-    background: var(--success);
-    color: #ffffff;
-  }
-  .btn-success:hover:not(:disabled) {
-    background: var(--success-hover);
-  }
-  .btn-warning {
-    background: #d97706;
-    color: #ffffff;
-  }
-  .btn-warning:hover:not(:disabled) {
-    background: #b45309;
-  }
-  .btn-secondary {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .switch-auth-row {
-    text-align: center;
-    margin-top: 13px;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #ffffff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-success { background: var(--success); color: #ffffff; }
+  .btn-success:hover:not(:disabled) { background: var(--success-hover); }
+  .btn-warning { background: #d97706; color: #ffffff; }
+  .btn-warning:hover:not(:disabled) { background: #b45309; }
+  .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .switch-auth-row { text-align: center; margin-top: 13px; font-size: 12.5px; color: var(--muted-soft); }
   .gate-links {
     display: flex;
     justify-content: space-between;
@@ -238,7 +1517,7 @@
     padding-top: 10px;
     border-top: 1px solid var(--border);
     font-size: 12px;
-    color: var(--muted);
+    color: var(--muted-soft);
     gap: 8px;
     flex-wrap: wrap;
   }
@@ -251,14 +1530,8 @@
     font-weight: 700;
     padding: 0;
   }
-  .link-btn:hover {
-    text-decoration: underline;
-  }
-  .link-btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    text-decoration: none;
-  }
+  .link-btn:hover { text-decoration: underline; }
+  .link-btn:disabled { opacity: 0.55; cursor: not-allowed; text-decoration: none; }
   .photo-upload-row {
     display: flex;
     align-items: center;
@@ -270,8 +1543,8 @@
     margin-bottom: 14px;
   }
   .pf-avatar-preview {
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     background: linear-gradient(135deg, #2563eb, #1a4f8a);
     color: #ffffff;
@@ -283,12 +1556,7 @@
     overflow: hidden;
     flex-shrink: 0;
   }
-  .pf-avatar-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .pf-avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .pf-upload-label {
     display: inline-block;
     padding: 6px 11px;
@@ -300,14 +1568,8 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .pf-upload-label:hover {
-    border-color: var(--primary);
-  }
-  .loader-wrap {
-    display: none;
-    text-align: center;
-    padding: 18px 8px;
-  }
+  .pf-upload-label:hover { border-color: var(--primary); }
+  .loader-wrap { display: none; text-align: center; padding: 20px 8px; }
   .spinner {
     width: 34px;
     height: 34px;
@@ -317,198 +1579,1213 @@
     margin: 0 auto 12px;
     animation: spin 0.8s linear infinite;
   }
-  @keyframes spin {
-    to { transform: rotate(360deg); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: inline-flex; }
+    .cap-strip { grid-template-columns: repeat(2, 1fr); }
+    .features-grid, .persona-grid, .ai-limits-grid { grid-template-columns: repeat(2, 1fr); }
+    .cbt-grid { grid-template-columns: 1fr; }
+    .cbt-q-pane { border-right: none; border-bottom: 1px solid var(--border); min-height: auto; }
+    .wf-panel { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .section { padding: 48px 0; }
+    .hero { padding: 40px 0 30px; }
+    .desktop-theme-pills { display: none; }
+    .cap-strip, .features-grid, .persona-grid, .ai-limits-grid, .security-grid, .cbt-opts, .grid-2 {
+      grid-template-columns: 1fr;
+    }
+    .install-tip-pill { border-radius: 14px; }
+    .btn-nav-auth { padding: 7px 11px; font-size: 12.5px; }
   }
 </style>
 </head>
 <body>
-  <div class="gate-card">
-    <div class="gate-header">
-      <h1>StarMock Pro v5.0</h1>
-      <p id="gate-header-sub">AI-Driven Custom CBT Engine &amp; Multi-Device Cloud Sync</p>
+  <!-- Top Scroll Progress Bar (#13) -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Sticky Navbar (#5) -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand-link">
+        <img src="favicon.png" alt="StarMock Pro" class="brand-icon">
+        <span>
+          <span class="brand-title">StarMock Pro</span>
+          <span class="brand-tag">v5.0 • AI CBT Engine</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#preview">Live Preview</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#compare">Compare</a>
+        <a href="#ai-limits">AI Limits</a>
+        <a href="#faq">FAQ</a>
+        <a href="#developer">Developer</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-pill-group desktop-theme-pills" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn" data-theme-choice="light" title="Light Mode" aria-label="Light mode">☀️</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" title="Dark Mode" aria-label="Dark mode">🌙</button>
+          <button type="button" class="theme-btn" data-theme-choice="amoled" title="AMOLED Black Mode" aria-label="AMOLED mode">🖤</button>
+        </div>
+        <button type="button" class="btn-nav-auth" id="btn-nav-auth">🔐 Sign In</button>
+        <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Toggle navigation menu">☰</button>
+      </div>
     </div>
 
-    <div class="gate-body">
-      <div id="gate-status" class="status-box"></div>
-
-      <!-- LOADING / MOUNTING VIEW -->
-      <div id="gate-loader" class="loader-wrap">
-        <div class="spinner"></div>
-        <div id="gate-loader-text" style="font-size:13.5px;font-weight:700;">Checking session...</div>
-        <div id="gate-loader-actions" style="display:none;margin-top:14px;gap:8px;justify-content:center;">
-          <button type="button" class="btn btn-primary" id="btn-retry-unlock" style="flex:0 0 auto;">🔄 Retry</button>
-          <button type="button" class="btn btn-secondary" id="btn-signout-gate" style="flex:0 0 auto;">🚪 Sign Out</button>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#features">Features</a>
+      <a href="#preview">Live CBT Preview</a>
+      <a href="#workflow">3-Stage Workflow</a>
+      <a href="#compare">StarMock vs. Others</a>
+      <a href="#ai-limits">Free AI Limits Guide</a>
+      <a href="#security">Privacy &amp; Security</a>
+      <a href="#faq">FAQ</a>
+      <a href="#developer">Meet Developer</a>
+      <div class="mobile-drawer-theme">
+        <span>Theme Mode</span>
+        <div class="theme-pill-group" role="group" aria-label="Mobile color theme">
+          <button type="button" class="theme-btn" data-theme-choice="light" title="Light Mode" aria-label="Light mode">☀️</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" title="Dark Mode" aria-label="Dark mode">🌙</button>
+          <button type="button" class="theme-btn" data-theme-choice="amoled" title="AMOLED Mode" aria-label="AMOLED mode">🖤</button>
         </div>
       </div>
+    </div>
+  </header>
 
-      <!-- MAIN AUTH VIEW (Defaults to Sign In first, toggleable to Create New Account) -->
-      <form id="gate-form" onsubmit="return false;">
-        <div class="mode-heading" id="gate-mode-heading">Sign In to StarMock Pro</div>
-        <div class="mode-sub" id="gate-mode-sub">Enter your email and password to access your mocks and cloud sync.</div>
-
-        <div class="field">
-          <label for="gate-email">Email Address <span class="req">*</span></label>
-          <input type="email" id="gate-email" placeholder="you@gmail.com" autocomplete="email" required>
-          <div id="gate-email-domain-hint" style="display:none;font-size:11.5px;margin-top:5px;line-height:1.4;color:var(--muted);"></div>
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-center">
+        <div class="hero-badge">
+          <span class="hero-dot"></span>
+          <span>100% Free AI-Driven CBT Engine • Built by Dheeraj</span>
         </div>
-        <div class="field">
-          <label for="gate-password">Password <span class="req">*</span></label>
-          <div class="pw-wrap">
-            <input type="password" id="gate-password" placeholder="Enter password (min 6 chars)" autocomplete="current-password" required>
-            <button type="button" class="pw-toggle-btn" id="btn-toggle-gate-pw" title="Show/Hide Password" aria-label="Show or hide password">👁️</button>
+        <h1>Turn Any Book, PDF, or Notes Into a <span class="hero-grad-text">Real CBT Mock Test</span></h1>
+        <p class="hero-lead">
+          Don't stay locked inside fixed coaching test series. Convert your own textbook chapters, PYQ sheets, or study PDFs into bilingual <strong>English &amp; Hindi</strong> TCS-style exams—with MathJax formulas, inline SVG diagrams, mistake tags, and multi-device cloud sync.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="cta-btn cta-btn-primary" id="btn-hero-auth">🔐 Sign In / Create Account</button>
+          <a href="#preview" class="cta-btn cta-btn-secondary">🎯 Try Live CBT Preview ↓</a>
+        </div>
+        <div class="hero-note">Returning users auto-enter automatically • Zero ads • Works on desktop &amp; mobile</div>
+
+        <!-- Above-the-Fold Capability Highlights Strip (#14) -->
+        <div class="cap-strip">
+          <div class="cap-card">
+            <div class="cap-icon">🤖</div>
+            <div>
+              <div class="cap-val">AI .txt Engine</div>
+              <div class="cap-lbl">Works with ChatGPT, Gemini &amp; Claude</div>
+            </div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon">🌐</div>
+            <div>
+              <div class="cap-val">EN + HI Bilingual</div>
+              <div class="cap-lbl">Instant per-question language switch</div>
+            </div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon">🎨</div>
+            <div>
+              <div class="cap-val">Light / Dark / AMOLED</div>
+              <div class="cap-lbl">Saved theme carries into every exam</div>
+            </div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon">☁️</div>
+            <div>
+              <div class="cap-val">Cloud Multi-Device Sync</div>
+              <div class="cap-lbl">Resume mocks on laptop or phone</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Formats & Exam Compatibility Strip (#2) -->
+    <section class="compat-band" aria-label="Supported exams and question formats">
+      <div class="container">
+        <div class="compat-label">Compatible With Major Competitive Exams &amp; Rich Question Formats</div>
+        <div class="badge-cloud">
+          <span class="exam-chip">🏛️ SSC CGL / CHSL / CPO / MTS</span>
+          <span class="exam-chip">🇮🇳 UPSC CSE / CDS / NDA</span>
+          <span class="exam-chip">🏦 Banking (IBPS / SBI / RBI)</span>
+          <span class="exam-chip">🚆 Railway (RRB NTPC / Group D)</span>
+          <span class="exam-chip">🛡️ State PCS / Police / TET</span>
+          <span class="exam-chip">🔬 JEE / NEET / GATE</span>
+        </div>
+        <div class="badge-cloud">
+          <span class="format-chip">✓ Bilingual EN &amp; HI</span>
+          <span class="format-chip">✓ MathJax Equations</span>
+          <span class="format-chip">✓ Inline SVG Diagrams</span>
+          <span class="format-chip">✓ Reading Passages &amp; Cloze Tests</span>
+          <span class="format-chip">✓ Section Locks &amp; Timers</span>
+          <span class="format-chip">✓ Custom + / − Marking</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">✨ Core Capabilities</div>
+          <h2 class="section-title">Everything You Need to Practice Like the Real Exam</h2>
+          <p class="section-sub">StarMock Pro combines an authentic TCS-style exam hall interface with complete freedom over your own study material and analytics.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-card">
+            <div class="feat-ico">📄</div>
+            <h3>Custom .txt Question Banks</h3>
+            <p>Convert any textbook chapter, PDF notes, or coaching sheet into a clean StarMock <code>.txt</code> file using your favorite AI assistant—never restricted to paid fixed packs.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico">🖥️</div>
+            <h3>Authentic TCS-Style CBT UI</h3>
+            <p>Real exam-hall question palette (Not Visited, Not Answered, Answered, Marked for Review), section locks, countdown timers, and custom positive/negative marking.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico">📐</div>
+            <h3>MathJax &amp; Inline SVG Diagrams</h3>
+            <p>Renders fractions, roots, matrices, trigonometry, and crisp redrawn geometry or data-interpretation SVG figures directly inside questions and solutions.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico">🏷️</div>
+            <h3>Mistake Tags &amp; Remarks</h3>
+            <p>Tag errors as silly mistakes, concept gaps, or slow attempts, add personal remarks, and track previous attempts to turn weak chapters into strengths.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico">💾</div>
+            <h3>Multi-Slot Pause &amp; Library</h3>
+            <p>Keep multiple unfinished sessions saved simultaneously and revisit your previously opened <code>.txt</code> question banks anytime from the clean sidebar.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico">☁️</div>
+            <h3>Smart Multi-Device Cloud Sync</h3>
+            <p>Automatically sync attempt history, remarks, library index, saved slots, and theme settings across your laptop, tablet, and phone via a private cloud vault.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive CBT Preview Widget (#1) -->
+    <section class="section section-alt" id="preview">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">🎯 Try It Right Now</div>
+          <h2 class="section-title">Interactive CBT Preview Widget</h2>
+          <p class="section-sub">Click options <code>(w)</code>–<code>(z)</code>, toggle <strong>EN ⇄ HI</strong>, inspect an inline SVG diagram and math formula, and watch the live question palette update—no login required.</p>
+        </div>
+
+        <div class="cbt-shell" id="cbtPreviewWidget">
+          <div class="cbt-topbar">
+            <div class="cbt-topbar-title">
+              <span>StarMock Pro Live Demo</span>
+              <span class="cbt-demo-pill">3 Sample Qs</span>
+            </div>
+            <div class="cbt-topbar-controls">
+              <div class="cbt-lang-toggle" role="group" aria-label="Preview question language">
+                <button type="button" class="cbt-lang-btn active" id="cbtLangEn">EN</button>
+                <button type="button" class="cbt-lang-btn" id="cbtLangHi">हिन्दी</button>
+              </div>
+              <div class="cbt-score-pill" id="cbtDemoScore">Demo Score: 0.0 / 6</div>
+            </div>
+          </div>
+
+          <div class="cbt-grid">
+            <div class="cbt-q-pane">
+              <div class="cbt-q-meta">
+                <span class="cbt-q-num" id="cbtQNum">Question 1 of 3</span>
+                <div class="cbt-marks">
+                  <span class="mark-sec" id="cbtQSection">Quant • SVG</span>
+                  <span class="mark-pos">+2.0</span>
+                  <span class="mark-neg">−0.5</span>
+                </div>
+              </div>
+
+              <div class="cbt-q-text" id="cbtQText"></div>
+              <div id="cbtQExtra"></div>
+              <div class="cbt-opts" id="cbtOpts"></div>
+              <div class="cbt-sol-box" id="cbtSolBox"></div>
+
+              <div class="cbt-footer-actions">
+                <div class="cbt-btn-grp">
+                  <button type="button" class="cbt-act-btn" id="cbtBtnPrev">← Prev</button>
+                  <button type="button" class="cbt-act-btn" id="cbtBtnClear">Clear</button>
+                  <button type="button" class="cbt-act-btn sol" id="cbtBtnSol">💡 Show Solution</button>
+                </div>
+                <div class="cbt-btn-grp">
+                  <button type="button" class="cbt-act-btn review" id="cbtBtnReview">Mark Review</button>
+                  <button type="button" class="cbt-act-btn primary" id="cbtBtnNext">Save &amp; Next →</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="cbt-side">
+              <div class="cbt-side-title">
+                <span>Question Palette</span>
+                <span style="font-size:11px;color:var(--muted-soft);" id="cbtAnsweredCount">0 / 3 Answered</span>
+              </div>
+              <div class="cbt-palette" id="cbtPalette"></div>
+              <div class="cbt-legend">
+                <div class="leg-item"><span class="leg-dot" style="background:var(--card);"></span>Not Visited</div>
+                <div class="leg-item"><span class="leg-dot" style="background:#dc2626;border-color:#b91c1c;"></span>Not Answered</div>
+                <div class="leg-item"><span class="leg-dot" style="background:#16a34a;border-color:#15803d;"></span>Answered</div>
+                <div class="leg-item"><span class="leg-dot" style="background:#7c3aed;border-color:#6d28d9;"></span>Marked Review</div>
+              </div>
+              <div class="cbt-side-note">
+                <strong>Tip:</strong> Switch between <strong>EN</strong> and <strong>हिन्दी</strong> anytime. Inside the full app you also get full-screen exam lock, live timer, keyboard shortcuts, and mistake analytics.
+              </div>
+              <button type="button" class="cta-btn cta-btn-primary" style="width:100%;padding:9px 12px;font-size:13px;" id="btn-preview-auth">🚀 Launch Full StarMock Pro</button>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Stage Interactive Workflow Tabs (#8) -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">⚡ How It Works</div>
+          <h2 class="section-title">3-Stage Interactive Workflow</h2>
+          <p class="section-sub">Explore how a single PDF turns into a timed exam session and structured revision report.</p>
+        </div>
+
+        <div class="wf-tabs" role="tablist" aria-label="StarMock Pro workflow stages">
+          <button type="button" class="wf-tab-btn active" role="tab" data-wf-tab="setup">1. Setup &amp; AI Import</button>
+          <button type="button" class="wf-tab-btn" role="tab" data-wf-tab="exam">2. Live CBT Mode</button>
+          <button type="button" class="wf-tab-btn" role="tab" data-wf-tab="analytics">3. Deep Analytics</button>
+        </div>
+
+        <div class="wf-panel active" id="wf-panel-setup">
+          <div>
+            <h3 style="font-size:21px;font-weight:800;">Before Exam: Build Your Mock in Minutes</h3>
+            <p style="font-size:14px;color:var(--muted);margin-top:6px;">Use the built-in Master AI Prompt to convert any book chapter, coaching PDF, or notes into a clean downloadable <code>.txt</code> question bank.</p>
+            <ul class="wf-step-list">
+              <li><span class="wf-num">1</span><span>Upload your PDF + StarMock Master Reference Prompt to <strong>ChatGPT, Gemini, or Claude</strong>.</span></li>
+              <li><span class="wf-num">2</span><span>AI asks quick setup questions (marks, duration, section locks, EN/HI language, answer source) one at a time.</span></li>
+              <li><span class="wf-num">3</span><span>Download the generated <code>.txt</code> file and drop it into StarMock Pro—your profile auto-fills Candidate Name!</span></li>
+            </ul>
+          </div>
+          <div class="wf-visual">
+            <div class="wf-mini-bar"><span class="wf-mini-dot r"></span><span class="wf-mini-dot y"></span><span class="wf-mini-dot g"></span><span>starmock_sample.txt</span></div>
+            <pre class="wf-code-snippet"># SECTION: Quantitative Aptitude
+# POSITIVE: 2 | NEGATIVE: 0.5
+# QUESTION 1
+[EN] A tower casts a shadow of 20√3 m...
+[HI] एक मीनार की छाया 20√3 मीटर है...
+(w) 10 m
+(x) 20 m
+(y) 20√3 m
+(z) 40 m
+# ANSWER: x
+# SOLUTION: tan 30° = h / 20√3 ⇒ h = 20 m</pre>
           </div>
         </div>
 
-        <div id="gate-resend-box" style="display:none;margin-bottom:10px;">
-          <button type="button" class="btn btn-warning" id="btn-gate-resend-main" style="width:100%;">📧 Resend Verification Email</button>
-        </div>
-
-        <div id="gate-switch-signup-box" style="display:none;margin-bottom:10px;">
-          <button type="button" class="btn btn-success" id="btn-gate-quick-signup" style="width:100%;">✨ Create New Account with This Email</button>
-        </div>
-
-        <div class="btn-row">
-          <button type="submit" class="btn btn-primary" id="btn-gate-primary">🔐 Sign In</button>
-        </div>
-
-        <div class="switch-auth-row">
-          <span id="gate-switch-prefix">New user?</span>
-          <button type="button" class="link-btn" id="btn-toggle-auth-mode">Create New Account</button>
-        </div>
-
-        <div class="gate-links">
-          <button type="button" class="link-btn" id="btn-gate-resend-link">Resend verification</button>
-          <button type="button" class="link-btn" id="btn-gate-forgot">Forgot password?</button>
-        </div>
-      </form>
-
-      <!-- DEDICATED FORGOT PASSWORD VIEW (Email Only) -->
-      <form id="gate-forgot-form" style="display:none;" onsubmit="return false;">
-        <div class="mode-heading">Reset Your Password</div>
-        <div class="mode-sub">Enter your registered email address and we will send you a password recovery link.</div>
-
-        <div class="field">
-          <label for="gate-forgot-email">Email Address <span class="req">*</span></label>
-          <input type="email" id="gate-forgot-email" placeholder="you@example.com" autocomplete="email" required>
-        </div>
-
-        <div class="btn-row">
-          <button type="submit" class="btn btn-primary" id="btn-gate-send-reset">📩 Send Password Reset Link</button>
-        </div>
-
-        <div class="switch-auth-row">
-          <button type="button" class="link-btn" id="btn-forgot-back">← Back to Sign In</button>
-        </div>
-      </form>
-
-      <!-- DEDICATED RECOVERY PASSWORD UPDATE VIEW (Shown when opening email reset link) -->
-      <form id="gate-recovery-form" style="display:none;" onsubmit="return false;">
-        <div class="mode-heading">Set New Password</div>
-        <div class="mode-sub">Enter a new password for <strong id="gate-rec-email-lbl">your account</strong> to finish recovery.</div>
-
-        <div class="field">
-          <label for="gate-rec-pw">New Password <span class="req">*</span></label>
-          <div class="pw-wrap">
-            <input type="password" id="gate-rec-pw" placeholder="Min 6 characters" autocomplete="new-password" required>
-            <button type="button" class="pw-toggle-btn" id="btn-toggle-rec-pw" title="Show/Hide Password" aria-label="Show or hide password">👁️</button>
+        <div class="wf-panel" id="wf-panel-exam">
+          <div>
+            <h3 style="font-size:21px;font-weight:800;">During Exam: Distraction-Free CBT Hall</h3>
+            <p style="font-size:14px;color:var(--muted);margin-top:6px;">Practice under real exam pressure with TCS-style controls, instant bilingual switching, and resilient multi-slot autosave.</p>
+            <ul class="wf-step-list">
+              <li><span class="wf-num">1</span><span>Navigate sections smoothly with optional <strong>section locks</strong>, custom timers, and live countdown alerts.</span></li>
+              <li><span class="wf-num">2</span><span>Use the color-coded question palette to jump between skipped, answered, and marked-for-review items.</span></li>
+              <li><span class="wf-num">3</span><span>Need a break? Pause into a saved slot and resume on another device through Cloud Sync.</span></li>
+            </ul>
           </div>
-        </div>
-        <div class="field">
-          <label for="gate-rec-pw2">Confirm New Password <span class="req">*</span></label>
-          <div class="pw-wrap">
-            <input type="password" id="gate-rec-pw2" placeholder="Re-enter new password" autocomplete="new-password" required>
-            <button type="button" class="pw-toggle-btn" id="btn-toggle-rec-pw2" title="Show/Hide Password" aria-label="Show or hide password">👁️</button>
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button type="submit" class="btn btn-primary" id="btn-gate-save-rec-pw">🔑 Save Password &amp; Continue</button>
-        </div>
-      </form>
-
-      <!-- FIRST-TIME PROFILE SETUP VIEW (Required once after creating new account / first login) -->
-      <form id="gate-profile-form" style="display:none;" onsubmit="return false;">
-        <div class="mode-heading">Complete Your Profile</div>
-        <div class="mode-sub">Required once for <strong id="gate-pf-email-lbl"></strong>. Your name auto-fills Candidate Name in exams.</div>
-
-        <div class="photo-upload-row">
-          <div class="pf-avatar-preview" id="gate-pf-avatar-preview">SM</div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Profile Photo <span style="color:var(--muted);font-weight:400;">(Optional)</span></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <label class="pf-upload-label">
-                📷 Choose Photo
-                <input type="file" id="gate-pf-photo-input" accept="image/*" style="display:none;">
-              </label>
-              <button type="button" class="pf-upload-label" id="gate-pf-photo-clear" style="display:none;">✕ Remove</button>
+          <div class="wf-visual">
+            <div class="wf-mini-bar"><span class="wf-mini-dot r"></span><span class="wf-mini-dot y"></span><span class="wf-mini-dot g"></span><span>Live Exam Session Controls</span></div>
+            <div class="wf-stat-grid">
+              <div class="wf-stat-box"><div class="wf-stat-num">EN ⇄ HI</div><div class="wf-stat-lbl">Instant Toggle</div></div>
+              <div class="wf-stat-box"><div class="wf-stat-num">SVG</div><div class="wf-stat-lbl">Crisp Diagrams</div></div>
+              <div class="wf-stat-box"><div class="wf-stat-num">Multi-Slot</div><div class="wf-stat-lbl">Pause &amp; Resume</div></div>
+              <div class="wf-stat-box"><div class="wf-stat-num">0 Ads</div><div class="wf-stat-lbl">Pure Exam Focus</div></div>
             </div>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="field">
-            <label for="gate-pf-first">First Name <span class="req">*</span></label>
-            <input type="text" id="gate-pf-first" placeholder="e.g., Dheeraj" required>
+        <div class="wf-panel" id="wf-panel-analytics">
+          <div>
+            <h3 style="font-size:21px;font-weight:800;">After Exam: Turn Mistakes Into Marks</h3>
+            <p style="font-size:14px;color:var(--muted);margin-top:6px;">Review every attempt systematically with mistake categorization, detailed solutions, and permanent cross-device history.</p>
+            <ul class="wf-step-list">
+              <li><span class="wf-num">1</span><span>See exact net score, accuracy, attempted vs. skipped counts, and section-wise performance breakdown.</span></li>
+              <li><span class="wf-num">2</span><span>Add <strong>mistake tags &amp; personal remarks</strong> on wrong or guessed questions for rapid exam-week revision.</span></li>
+              <li><span class="wf-num">3</span><span>Open <strong>Attempt History</strong> and <strong>Previously Opened .txt Library</strong> from the sidebar on any device.</span></li>
+            </ul>
           </div>
-          <div class="field">
-            <label for="gate-pf-surname">Surname <span class="req">*</span></label>
-            <input type="text" id="gate-pf-surname" placeholder="e.g., Kumar" required>
+          <div class="wf-visual">
+            <div class="wf-mini-bar"><span class="wf-mini-dot r"></span><span class="wf-mini-dot y"></span><span class="wf-mini-dot g"></span><span>Sample Attempt Summary</span></div>
+            <div class="wf-stat-grid">
+              <div class="wf-stat-box"><div class="wf-stat-num" style="color:var(--success);">84.0%</div><div class="wf-stat-lbl">Accuracy Rate</div></div>
+              <div class="wf-stat-box"><div class="wf-stat-num">42 / 50</div><div class="wf-stat-lbl">Attempted</div></div>
+              <div class="wf-stat-box"><div class="wf-stat-num" style="color:var(--warning);">4 Tags</div><div class="wf-stat-lbl">Silly Mistakes</div></div>
+              <div class="wf-stat-box"><div class="wf-stat-num" style="color:#7c3aed;">Synced</div><div class="wf-stat-lbl">Phone &amp; Laptop</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who Is This For? Use-Case Cards (#9) -->
+    <section class="section section-alt" id="use-cases">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">🎓 Built For Real Aspirants</div>
+          <h2 class="section-title">Who Is StarMock Pro Built For?</h2>
+          <p class="section-sub">Whether you revise from standard books, coaching sheets, or your own notes, StarMock adapts to your routine.</p>
+        </div>
+
+        <div class="persona-grid">
+          <div class="persona-card">
+            <span class="persona-tag">Self-Study</span>
+            <h3>📚 PYQ &amp; Book Readers</h3>
+            <p>Stop passively flipping through solved PDFs. Convert chapters from Kiran, Pinnacle, Laxmikanth, or NCERT PDFs into real timed mocks.</p>
+            <ul class="persona-points">
+              <li>✓ Test yourself before peeking at answers</li>
+              <li>✓ Works for any subject or custom syllabus</li>
+              <li>✓ Redraws figures as clean inline SVG</li>
+            </ul>
+          </div>
+          <div class="persona-card">
+            <span class="persona-tag">Coaching Batches</span>
+            <h3>🏫 Coaching Students</h3>
+            <p>Turn printed classroom handouts and weekend test PDFs into realistic online CBT exams with authentic section locks and marking schemes.</p>
+            <ul class="persona-points">
+              <li>✓ Re-attempt weak handouts anytime</li>
+              <li>✓ Match exact + / − exam rules</li>
+              <li>✓ Bilingual English &amp; Hindi toggle</li>
+            </ul>
+          </div>
+          <div class="persona-card">
+            <span class="persona-tag">Final Revision</span>
+            <h3>⚡ Revision Sprinters</h3>
+            <p>Track recurring silly mistakes, tag concept gaps, save unfinished attempts across devices, and revise only your weak areas before exam day.</p>
+            <ul class="persona-points">
+              <li>✓ Mistake tags &amp; personal remarks</li>
+              <li>✓ Multi-slot pause &amp; resume</li>
+              <li>✓ Cloud-synced Attempt History</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table (#4) -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">⚖️ Why It's Different</div>
+          <h2 class="section-title">StarMock Pro vs. Traditional Mock Platforms</h2>
+          <p class="section-sub">Built to complement—or replace—rigid paid test series by putting you in control of every question.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="hl">StarMock Pro v5.0</th>
+                <th>Traditional Mock Platforms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cost</strong></td>
+                <td class="hl">✓ Free with your own PDFs &amp; AI accounts</td>
+                <td>Recurring monthly / yearly subscriptions</td>
+              </tr>
+              <tr>
+                <td><strong>Question Sources</strong></td>
+                <td class="hl">✓ Any book, PDF, PYQ sheet, or notes via AI</td>
+                <td>Fixed, pre-made question packs only</td>
+              </tr>
+              <tr>
+                <td><strong>MathJax &amp; Diagrams</strong></td>
+                <td class="hl">✓ Native MathJax + Inline SVG diagram redraws</td>
+                <td>Often static blurry images or plain text</td>
+              </tr>
+              <tr>
+                <td><strong>Bilingual EN ⇄ HI</strong></td>
+                <td class="hl">✓ Instant toggle with side-by-side extraction</td>
+                <td>Available only on select paid packs</td>
+              </tr>
+              <tr>
+                <td><strong>Mistake Tagging &amp; Pause Slots</strong></td>
+                <td class="hl">✓ Remarks, tags, multi-slot pause &amp; full library</td>
+                <td>Limited resume or rigid single-attempt locks</td>
+              </tr>
+              <tr>
+                <td><strong>Ads &amp; Distractions</strong></td>
+                <td class="hl">✓ Zero ads, zero upsell popups, AMOLED mode</td>
+                <td>Banners, promo modals &amp; locked analytics</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free AI Generation Limits Guide (#10) -->
+    <section class="section section-alt" id="ai-limits">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">🤖 Batch Planning Guide</div>
+          <h2 class="section-title">Free AI Agent File Generation Limits</h2>
+          <p class="section-sub">Free AI tiers cap single-message output length, context size, and uploads. Keep each generation request inside these safe limits to avoid truncated <code>.txt</code> files or skipped SVG diagrams.</p>
+        </div>
+
+        <div class="ai-limits-grid">
+          <div class="ai-limit-card">
+            <div class="ai-limit-val">15–25 Qs / File</div>
+            <div class="ai-limit-lbl"><strong>Safe Minimum (Bilingual + SVG):</strong> English + Hindi questions, step-by-step solutions, MathJax &amp; SVG diagrams (~12–25 KB) without cut-offs.</div>
+          </div>
+          <div class="ai-limit-card">
+            <div class="ai-limit-val">25–40 Qs / File</div>
+            <div class="ai-limit-lbl"><strong>Safe Minimum (English-Only):</strong> English questions with concise solutions (~15–30 KB). Larger sets should be split into batches.</div>
+          </div>
+          <div class="ai-limit-card">
+            <div class="ai-limit-val">≤ 20–30 Pages</div>
+            <div class="ai-limit-lbl"><strong>Recommended PDF Chunk:</strong> Keep each PDF/chapter (~15K words) concise so free-tier context windows read every page accurately.</div>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="field">
-            <label for="gate-pf-city">City <span class="req">*</span></label>
-            <input type="text" id="gate-pf-city" placeholder="e.g., Jaipur" required>
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Free AI Agent</th>
+                <th>Upload &amp; Context Limits (Free Tier)</th>
+                <th>Best Practice for StarMock <code>.txt</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ChatGPT Free</strong></td>
+                <td><strong>3 file uploads / day</strong>; PDFs up to 512 MB (2M token cap). Uses Python sandbox for <code>.txt</code> downloads (subject to separate tool/timeout limits).</td>
+                <td>Generate <strong>15–30 Qs</strong> at a time or request a downloadable <code>.txt</code> via Python. Batch multiple chapters into 1 combined PDF to save your 3 daily uploads.</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini Free</strong></td>
+                <td>Up to <strong>10 files / prompt</strong> (100 MB/PDF); <strong>32,000-token context window</strong> across prompt + PDF + output; rolling compute resets every few hours.</td>
+                <td>Upload smaller focused PDFs (≤ 20–25 pages) and request <strong>15–25 Qs per batch</strong> so the 32K context limit does not drop late questions or solutions.</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Free</strong></td>
+                <td>Up to <strong>20 files / chat</strong> (500 MB; full visual PDF up to 100 pages); ~200K context window; <strong>5-hour rolling usage limit</strong>.</td>
+                <td>Keep chats short and start a fresh chat after each <strong>20–35 Q</strong> <code>.txt</code> generation to avoid exhausting your 5-hour rolling quota early.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Cloud Vault Security (#5) -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">🛡️ Privacy &amp; Protection</div>
+          <h2 class="section-title">Private Vault &amp; Multi-Account Safety</h2>
+          <p class="section-sub">Your question banks, attempts, and study history stay strictly isolated—even if you sign in on a shared device.</p>
+        </div>
+
+        <div class="security-grid">
+          <div class="sec-card">
+            <div class="sec-ico">🔒</div>
+            <div>
+              <h3>Authenticated App Vault</h3>
+              <p>The full StarMock Pro workspace is served securely via short-lived signed URLs from a private Supabase vault after email verification and login.</p>
+            </div>
           </div>
-          <div class="field">
-            <label for="gate-pf-state">State / Country <span class="req">*</span></label>
-            <input type="text" id="gate-pf-state" placeholder="e.g., Rajasthan, India" required>
+          <div class="sec-card">
+            <div class="sec-ico">👥</div>
+            <div>
+              <h3>Strict Multi-Account Isolation</h3>
+              <p>Switching accounts on the same browser automatically flushes local storage, IndexedDB banks, and session data so one user's mocks never leak into another's.</p>
+            </div>
+          </div>
+          <div class="sec-card">
+            <div class="sec-ico">✅</div>
+            <div>
+              <h3>Trusted Email Provider Gating</h3>
+              <p>New account registration only accepts Top-10 verified email providers (Gmail, Outlook, Yahoo, iCloud, Proton, Zoho) to stop spam and throwaway abuse.</p>
+            </div>
+          </div>
+          <div class="sec-card">
+            <div class="sec-ico">🧹</div>
+            <div>
+              <h3>Unverified Account Auto-Cleanup</h3>
+              <p>Accounts created with unverified addresses cannot sign in and are automatically scheduled for cleanup after 24 hours so the database stays clean.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion (#3) -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">❓ Quick Answers</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-sub">Everything students ask before creating their free StarMock Pro account.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>What are the safe free AI limits for ChatGPT, Gemini, and Claude?</span>
+              <span class="faq-chev">▾</span>
+            </button>
+            <div class="faq-a">
+              Aim for <strong>15–25 questions per batch</strong> when requesting bilingual English + Hindi with solutions and SVG diagrams, or <strong>25–40 questions</strong> for English-only mocks. Keep uploaded PDFs around <strong>≤ 20–30 pages</strong> per batch so free tiers don't truncate late questions.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Which email domains are allowed when creating a new account?</span>
+              <span class="faq-chev">▾</span>
+            </button>
+            <div class="faq-a">
+              To keep the platform spam-free, sign-up accepts only these 10 trusted providers: <code>gmail.com</code>, <code>outlook.com</code>, <code>hotmail.com</code>, <code>live.com</code>, <code>yahoo.com</code>, <code>yahoo.co.in</code>, <code>icloud.com</code>, <code>proton.me</code>, <code>protonmail.com</code>, and <code>zoho.com</code>.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>What happens if I sign up but forget to verify my email?</span>
+              <span class="faq-chev">▾</span>
+            </button>
+            <div class="faq-a">
+              Unverified accounts cannot sign in or unlock StarMock Pro. You can use the <strong>Resend Verification Email</strong> button inside the Sign In popup (with a 60-second cooldown). Unconfirmed signup records are automatically cleaned up after 24 hours.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How does multi-device cloud sync work?</span>
+              <span class="faq-chev">▾</span>
+            </button>
+            <div class="faq-a">
+              Once signed in, your <code>.txt</code> library index, uploaded question banks, CBT attempt history, mistake remarks, saved unfinished slots, and theme preference sync automatically via Supabase whenever you click Sync or make changes—just sign in with the same email on another device.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Is it safe to use on a shared laptop or library PC?</span>
+              <span class="faq-chev">▾</span>
+            </button>
+            <div class="faq-a">
+              Yes. Always click <strong>Sign Out</strong> when done—StarMock flushes local mocks and IndexedDB banks before clearing your session, and also enforces an owner ID check so logging into a different account automatically wipes the previous user's browser data.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Section (#7) & Add to Home Screen Pill (#6) -->
+    <section class="section" id="developer">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">👨‍💻 Creator</div>
+          <h2 class="section-title">Meet the Developer</h2>
+        </div>
+
+        <div class="dev-section-card">
+          <div class="dev-avatar-lg">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFhYzAxMDAwMDYyMDMwMDAwYWEwNDAwMDAyZTA1MDAwMGFhMDUwMDAwN2IwNjAwMDBjODA4MDAwMDIxMDkwMDAwYWEwOTAwMDAwYzBhMDAwMDQ0MGQwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAlgCWAwEiAAIRAQMRAf/EAHcAAAICAwEBAAAAAAAAAAAAAAABAgMEBgcFCBAAAQMBBgMFBgUFAAAAAAAAAQACEQMEEBIhMDETIFEFMkFhcSJAUIGRoSNCUrHBFDNicoIRAAIBAgUDBQEBAQEAAAAAAAABESExEEFRYXEggZGhscHR8DDhQPH/2gAMAwEAAgADAAAAAdrlKXreREsAi5gQLBFZaBU7AdZakQVgOtWpFWnbrpQblJzi4uTCJMCI+cRn0XB4hVXf3vI4fucXv5qu120ImOMI2odWj75oYbxMlFqTARKQazxLvfFqMryVu+HTl6pk7JtdctI7jy3pORh5xIvxoKxJ16D0Dn4b5OMk3JNDBhicb6PzKrMvytd9Wq/ct3+ddhxrtv6Br/q3Y+aSWXgJSQ4896Fz0N9nFjk0xOVeGPztN9jwsfMxPf0yyvJ2v2dN2bGn7nt+L6eTi5qwI5uB6C82AepzzbtRDaYVctcuhavoUFLYvAqIyW16n71V2wS8Kmq/rXheK8a3er+cdC9TyrXWrIWCmnXrW0auR8fRb6KsmMJDUFIRCyLT2fL0yyjI3LXJeVOreszVPVlHpt2ibNOv0JxUoms7Hrg+YVWVRsHCQQmmCTELKxpBBNsyp4LRsOx6ds8XudviMhneenB8shKFrThNOSABAIEMYIAEF2yat7Ibn7Gue1ROyjIx65cqXVjLq5OdYE+ULrAHJzrAHJn1ga5RHrInyOXWgOTev0Ia8PYqSiyUQi//2gAIAQEAAQUC+Hm0UwhUadc5K0drFVK73niKmAVSfgTO0WoZ6naJ/CKi6YTXlUWcRzBA07ZSx06TMZwhGkCmWcOTOzWo02A2ecGnWeGNYRTbxQgQVZarAZlV6MPAgafaXdrMTmKjScWwVZHVGp/4hs9TiM0+0f7RYHIhWZwpqtSo4rPRaRXp8QsZhHNN8qpaGUlW7ZpBMqZObKbRJT6pLLG4hDvcRcRcRcRY1jResSq25lJVO2HJ/aNZyc4uusz8sUKy03udVEs4gphhBCnlccIr2571PLZiCnscE2q9qp1Kz1aHhiZUNFUqgqCOQrtK0yeYFUrSCvYT7VKruTjDLPU4aZUD0QovJnRDZWIMUynPTHpj4VO0yp1Go53VO81ypvVNU3SMSNTSJuF9Mqm5UynIDkGm0qm5Uyj7jTKpIuQN51WZKkou/9oACAEDAAE/AYUKFChQo5IUKE2mXbIWfqUbL0KdSLd1ChRyUOi4SbRJVoaoUKFChQqTIAdO8/KEwlMrf4q1UTGP8sx9VChRyWeDkU0RMN+6Y0HyVsrgw0HYmfVYgsSxLCg26luscdck6rlMQi1QsCw8otBiIlPeXb3EIFTo4Fh0RpNu/9oACAECAAE/AZUqVKlSpUqVKlSpRfCNbyX9R1CFSViUrEpUqVUWNOrAKi5SpUqVKlOdOSeqln8cSs1T8vjClTy1pGYRbI3+yqyBurJRIzPiBCwlYFhUqbqmywyMiM02lnhmfRBylYli5TQE7kJlMN2uDkdErGjU0X6T7v/aAAgBAQAGPwL4f32/VZOB+fuEUx/0VLjN3l49Qsqk/dQdV3MBqu8gTyRcR03TZ1CTsvW7e/8A2QHTUb0xZ/TlkE/VMdt6oE7+Py1PnfOKP2Kn9WcLbLwH8lNHTNRp+24NUAOf9h918lmT6BQMRUOJy7uXgFmsU6OZk9AvZaB65rvx6ZKSZN37XTiXWFLvBCDI5yTsEYOFvlzYTf0CDRn+o+aD2503bt/lSNubhjYb+uh7WRW4UM+qhN9IWW3RZe4s8m/vdIWerN58svp8KHwn/9oACAEBAQE/IYIIIIIIIIIIIIIIIIIIEiCCCMIIIIIIIIIIIIIF/BuB7DU9IHp5JhBGEEEECWEEEYNBt2Qo2lHI+ysSovuLWkVRun/RGnA+4WJSdH3YmKGXmreoySV1LqYkKkqrmKadxGSeUjTE1lBa1M1twTs0pctuhCIggjFdEYIXeQcpF9siJQqYY0UDPIWSZcdoenUuplsQa8iI26/EdNtxJtAgShNa5ijlEmoy12dPc24JeOpdUpcjepHyNmnce4o6KEPtHRN8DmpJYEWkkuVaBKG4pQqJrntpmxmoihaWjqXUktRujtEiyYVhacSlzYVNkhDSvryKXEkgjpV5MpPgKcmey87R04nRqlkIWll7ur9euBKJICqeUdXwr+gicsUWXyPQko3LwMzx5FvsQwKWibF544VwihCt37CHQ7Dt2CtEZLfobwZjCRSu6D+kMeYqeKIzT2PYNGwy7blkkdd4af4KUSm9RigUF4qs2YnDrKL5HtQKNZ9JIagSxQiW9h+mgKhxu7jkPoSPOqvktNUNaCVLuu/guQV1Xo4RHh1Gls0FV8sMSJiZUVZ9zo7e4+piaao0I45mT+iZTQ5O2I2LYqLbXuUo4bRO1WPebl8ginwzWGsEkxt3fTkRjrIRBopY2Zt3HSm5+cIXBdECqYp65DEjY8M8Y6KFKw0pIGobPAkUmSfC/a4I/ag1RJ0PpSkk4WFyehMy3m5F6EDrfPnTsWCNtajs1sGP+RYQPCrhCNMWLrQ8JEf6GR9J2C6lg3ghCUbliYw2f//aAAwDAQECAQMBAAAQfWE81k3eGD7tVy91ENUo1lZfAuxs+pBHfIBmqnSIgVsz4+fz/Lmxrf1kTUEpiR/r8HqXKAhYs/plTqNCfaaXlfx5DDhCCChCixii/9oACAEDAQE/EMCXTEEEdA4hd5C/pRuvI4joeCCBJWqTkZoWK2pAium8WSdZeDuNOGtXQrxkzJBIyWcrM8U6BBBAqI9/JeB+ruPormEtEcSOC5pgRIE2JW4lA8LvRcknqk2Z9yJ6yynN/I2a1nMa8CLZZdKEibncqjfSwv5/BF/LmaF/Lhfxz4f/2gAIAQIBAT8QPP8Ao+ddxo+oivgFVrrQunBef4RcxtlHqQi4p0eR+FliT0gf63AxP9QXNokNxKhmStyDAL1qvZ8CIpSMifIzDN9DKotgsQWMioj+CjtXUokkYlUNj/hlw//aAAgBAQEBPxBBf8I+2HgF0BAv6AAMIJEEEEEECLmkt2l7jItb1a9RamsdpPyJp5rEjqAgWIgQwQhtvRKrI7nSBs/Krk5n6twrLsh0VW+YtizVfKTyCuNoguV2k9R1/Y1avsJDJTqQQQQQIJEEEEDeYc0K+wLO4s0Tg7j3K5UVmins6qFJZ7NeRkYswyOfU2AS9ugQQIQQRggu58pbQigoSylC2FcgWRJY+py+Kj1ZpJFor7k1ZMYbvokjGBrEkJEEF1PCG6q0lCTZ9USFCECal3TzFqcNxuwBlPcyyMRkx18PHc3BaC3hEYRi8SFiiz/XH0fIkGypqyhZbF3vERV+7H2r1Lwn4Kf9hBsHzVg63cPBDV/JAR3p3GRKtC7EEYMeBIWCQkQJVHTQv2y7i2zJTmq1KsrVqKE50O8xCa/0FKGVwdZ4GWifqD1IaCwr0kXk2K3iR8sk7s8GQQMTSFqC1iI9QiEsl4hl+wlkA1amgbe0GqyG5bmLueYvRJHwDYzcdzIWKR/US1svduh/nVSiV9BLwtxsMZPAcEUpDf8Af+Rksluq/E+U9uX20latjZnd1GGJnEkWf2Q2lRgQFF01ML4kXZJvmaEBPdIb2VpmIDOSVK3eRUzwNUkglwEkKGskJEg3dGXPOL2QzEyEiBT84b5jGJZLzXP2Ilp+lUtmE72Y7rV6KoPeCAZt/nYQ3V7p6PRjJZJUeBEIM4zLr9Vn+hUWQ0NUMiBiciU1k0SqQZNZF2kZJt/gcuR0PIEeJ6YBxyzXjsTK5b8dxDqiDCgcwSxtt5tuo8dSAsDWECvBW5KxTOWNS6TeX+gvmY51LLMh3ZOxnvo/ToLm3JMm4zLljsQ2LCD/APU8kNkCH5C+UKo3miffR7Ds/wAotxpW/oTxutbtb0M4JlGN31Q78ma5GI8IvgyYUqWx9kDRqCfgnnDm5bkbWysa7dxD5XT8QcJexDlk/fI22SB6+Svj2Y0DDrhboY7PgWiE4a2r3yIBvtyMhLvxyVfcW2MpH/6i0pQ3I3hbBsQtZOB4azZGkpn3Md36TC1mJKgguN6iYDZIhucEzJJkybYj0zOKWiFqK6ftWIoRH//Z" alt="Dheeraj (@dfordheeraj) profile photo">
+          </div>
+          <div class="dev-name">Dheeraj</div>
+          <p class="dev-bio">
+            Hi! I’m <strong>Dheeraj</strong>, creator of <strong>StarMock Pro</strong>. I built this engine so students and exam aspirants don’t stay limited to fixed coaching test series—you can turn <em>any</em> book, topic, or PDF into an authentic CBT mock test with AI and track every attempt across all your devices.
+          </p>
+          <a class="btn-instagram" href="https://www.instagram.com/dfordheeraj/" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm9.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            <span>Follow @dfordheeraj on Instagram</span>
+          </a>
+        </div>
+
+        <!-- "Add to Home Screen / Bookmark" Tip Pill (#6) -->
+        <div class="install-tip-pill">
+          <img src="favicon.png" alt="StarMock Pro icon">
+          <div>
+            <strong>Quick-Access Tip:</strong> Bookmark this page in Chrome/Edge or tap <strong>Add to Home Screen</strong> on Android/iOS—the StarMock Pro icon saves cleanly for one-tap access before every study session.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Final CTA Banner (#5) + Share with Study Group (#12) -->
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="final-cta">
+          <h2>Ready to Turn Your Study PDFs Into Timed Mocks?</h2>
+          <p>Create your free account in under a minute, complete your profile once, and keep every mock test synced across all your devices.</p>
+          <div class="final-cta-btns">
+            <button type="button" class="cta-btn cta-btn-white" id="btn-bottom-auth">🔐 Sign In / Create Account</button>
+            <button type="button" class="cta-btn cta-btn-glass" id="btn-share-copy">🔗 Copy Site Link</button>
+            <a class="cta-btn cta-btn-glass" id="btn-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">📲 Share on WhatsApp</a>
+          </div>
+          <div class="share-toast" id="shareToast" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StarMock Pro v5.0</strong> • AI-Driven Custom CBT Engine • Built by Dheeraj</div>
+      <div class="footer-links">
+        <a href="#preview">Live Preview</a>
+        <a href="#ai-limits">AI Limits</a>
+        <a href="#security">Security</a>
+        <a href="#faq">FAQ</a>
+        <button type="button" id="btn-footer-auth">Sign In</button>
+        <button type="button" id="btn-footer-share">Copy Link</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button (#13) -->
+  <button type="button" class="back-top-btn" id="btnBackToTop" title="Back to top" aria-label="Back to top">↑</button>
+
+  <!-- POPUP AUTH MODAL (Preserves 100% of existing Sign In / Sign Up / Recovery / Profile Setup / Cloud Vault Loader) -->
+  <div class="auth-modal-backdrop" id="authModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="gate-card" id="authModalCard">
+      <div class="gate-header">
+        <button type="button" class="modal-close-btn" id="btnCloseAuthModal" title="Close" aria-label="Close sign in popup">✕</button>
+        <div class="gate-header-brand">
+          <img src="favicon.png" alt="StarMock Pro">
+          <h2 id="authModalTitle">StarMock Pro v5.0</h2>
+        </div>
+        <p id="gate-header-sub">AI-Driven Custom CBT Engine &amp; Multi-Device Cloud Sync</p>
+      </div>
+
+      <div class="gate-body">
+        <div id="gate-status" class="status-box"></div>
+
+        <!-- LOADING / MOUNTING VIEW -->
+        <div id="gate-loader" class="loader-wrap">
+          <div class="spinner"></div>
+          <div id="gate-loader-text" style="font-size:13.5px;font-weight:700;">Checking session...</div>
+          <div id="gate-loader-actions" style="display:none;margin-top:14px;gap:8px;justify-content:center;">
+            <button type="button" class="btn btn-primary" id="btn-retry-unlock" style="flex:0 0 auto;">🔄 Retry</button>
+            <button type="button" class="btn btn-secondary" id="btn-signout-gate" style="flex:0 0 auto;">🚪 Sign Out</button>
           </div>
         </div>
 
-        <div class="field">
-          <label for="gate-pf-phone">Phone Number <span class="req">*</span></label>
-          <input type="tel" id="gate-pf-phone" value="+91 " placeholder="+91 9876543210" required>
-        </div>
+        <!-- MAIN AUTH VIEW (Defaults to Sign In first, toggleable to Create New Account) -->
+        <form id="gate-form" onsubmit="return false;">
+          <div class="mode-heading" id="gate-mode-heading">Sign In to StarMock Pro</div>
+          <div class="mode-sub" id="gate-mode-sub">Enter your email and password to access your mocks and cloud sync.</div>
 
-        <div class="grid-2">
           <div class="field">
-            <label for="gate-pf-exam">Target Exam <span class="req">*</span></label>
-            <select id="gate-pf-exam" required>
-              <option value="SSC CGL">SSC CGL</option>
-              <option value="SSC CHSL / MTS / CPO">SSC CHSL / MTS / CPO</option>
-              <option value="UPSC CSE / CDS / NDA">UPSC CSE / CDS / NDA</option>
-              <option value="Banking (IBPS / SBI / RBI)">Banking (IBPS / SBI / RBI)</option>
-              <option value="Railway (RRB NTPC / Group D)">Railway (RRB NTPC / Group D)</option>
-              <option value="State PCS / Police / TET">State PCS / Police / TET</option>
-              <option value="JEE / NEET / GATE">JEE / NEET / GATE</option>
-              <option value="Other">Other</option>
-            </select>
+            <label for="gate-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="gate-email" placeholder="you@gmail.com" autocomplete="email" required>
+            <div id="gate-email-domain-hint" style="display:none;font-size:11.5px;margin-top:5px;line-height:1.4;color:var(--muted-soft);"></div>
           </div>
           <div class="field">
-            <label for="gate-pf-lang">Default Question Language <span class="req">*</span></label>
-            <select id="gate-pf-lang" required>
-              <option value="en">English</option>
-              <option value="hi">Hindi (हिन्दी)</option>
-              <option value="remember">Remember Last Used</option>
-            </select>
+            <label for="gate-password">Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="gate-password" placeholder="Enter password (min 6 chars)" autocomplete="current-password" required>
+              <button type="button" class="pw-toggle-btn" id="btn-toggle-gate-pw" title="Show/Hide Password" aria-label="Show or hide password">👁️</button>
+            </div>
           </div>
-        </div>
 
-        <div class="btn-row" style="margin-top:10px;">
-          <button type="submit" class="btn btn-primary" id="btn-gate-save-profile">💾 Save Profile &amp; Enter StarMock Pro</button>
-        </div>
-        <div class="switch-auth-row">
-          <button type="button" class="link-btn" id="btn-pf-signout">Sign Out / Switch Account</button>
-        </div>
-      </form>
+          <div id="gate-resend-box" style="display:none;margin-bottom:10px;">
+            <button type="button" class="btn btn-warning" id="btn-gate-resend-main" style="width:100%;">📧 Resend Verification Email</button>
+          </div>
+
+          <div id="gate-switch-signup-box" style="display:none;margin-bottom:10px;">
+            <button type="button" class="btn btn-success" id="btn-gate-quick-signup" style="width:100%;">✨ Create New Account with This Email</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="btn-gate-primary">🔐 Sign In</button>
+          </div>
+
+          <div class="switch-auth-row">
+            <span id="gate-switch-prefix">New user?</span>
+            <button type="button" class="link-btn" id="btn-toggle-auth-mode">Create New Account</button>
+          </div>
+
+          <div class="gate-links">
+            <button type="button" class="link-btn" id="btn-gate-resend-link">Resend verification</button>
+            <button type="button" class="link-btn" id="btn-gate-forgot">Forgot password?</button>
+          </div>
+        </form>
+
+        <!-- DEDICATED FORGOT PASSWORD VIEW (Email Only) -->
+        <form id="gate-forgot-form" style="display:none;" onsubmit="return false;">
+          <div class="mode-heading">Reset Your Password</div>
+          <div class="mode-sub">Enter your registered email address and we will send you a password recovery link.</div>
+
+          <div class="field">
+            <label for="gate-forgot-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="gate-forgot-email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="btn-gate-send-reset">📩 Send Password Reset Link</button>
+          </div>
+
+          <div class="switch-auth-row">
+            <button type="button" class="link-btn" id="btn-forgot-back">← Back to Sign In</button>
+          </div>
+        </form>
+
+        <!-- DEDICATED RECOVERY PASSWORD UPDATE VIEW (Shown when opening email reset link) -->
+        <form id="gate-recovery-form" style="display:none;" onsubmit="return false;">
+          <div class="mode-heading">Set New Password</div>
+          <div class="mode-sub">Enter a new password for <strong id="gate-rec-email-lbl">your account</strong> to finish recovery.</div>
+
+          <div class="field">
+            <label for="gate-rec-pw">New Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="gate-rec-pw" placeholder="Min 6 characters" autocomplete="new-password" required>
+              <button type="button" class="pw-toggle-btn" id="btn-toggle-rec-pw" title="Show/Hide Password" aria-label="Show or hide password">👁️</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="gate-rec-pw2">Confirm New Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="gate-rec-pw2" placeholder="Re-enter new password" autocomplete="new-password" required>
+              <button type="button" class="pw-toggle-btn" id="btn-toggle-rec-pw2" title="Show/Hide Password" aria-label="Show or hide password">👁️</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="btn-gate-save-rec-pw">🔑 Save Password &amp; Continue</button>
+          </div>
+        </form>
+
+        <!-- FIRST-TIME PROFILE SETUP VIEW (Required once after creating new account / first login) -->
+        <form id="gate-profile-form" style="display:none;" onsubmit="return false;">
+          <div class="mode-heading">Complete Your Profile</div>
+          <div class="mode-sub">Required once for <strong id="gate-pf-email-lbl"></strong>. Your name auto-fills Candidate Name in exams.</div>
+
+          <div class="photo-upload-row">
+            <div class="pf-avatar-preview" id="gate-pf-avatar-preview">SM</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Profile Photo <span style="color:var(--muted-soft);font-weight:400;">(Optional)</span></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <label class="pf-upload-label">
+                  📷 Choose Photo
+                  <input type="file" id="gate-pf-photo-input" accept="image/*" style="display:none;">
+                </label>
+                <button type="button" class="pf-upload-label" id="gate-pf-photo-clear" style="display:none;">✕ Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="gate-pf-first">First Name <span class="req">*</span></label>
+              <input type="text" id="gate-pf-first" placeholder="e.g., Dheeraj" required>
+            </div>
+            <div class="field">
+              <label for="gate-pf-surname">Surname <span class="req">*</span></label>
+              <input type="text" id="gate-pf-surname" placeholder="e.g., Kumar" required>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="gate-pf-city">City <span class="req">*</span></label>
+              <input type="text" id="gate-pf-city" placeholder="e.g., Jaipur" required>
+            </div>
+            <div class="field">
+              <label for="gate-pf-state">State / Country <span class="req">*</span></label>
+              <input type="text" id="gate-pf-state" placeholder="e.g., Rajasthan, India" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gate-pf-phone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="gate-pf-phone" value="+91 " placeholder="+91 9876543210" required>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="gate-pf-exam">Target Exam <span class="req">*</span></label>
+              <select id="gate-pf-exam" required>
+                <option value="SSC CGL">SSC CGL</option>
+                <option value="SSC CHSL / MTS / CPO">SSC CHSL / MTS / CPO</option>
+                <option value="UPSC CSE / CDS / NDA">UPSC CSE / CDS / NDA</option>
+                <option value="Banking (IBPS / SBI / RBI)">Banking (IBPS / SBI / RBI)</option>
+                <option value="Railway (RRB NTPC / Group D)">Railway (RRB NTPC / Group D)</option>
+                <option value="State PCS / Police / TET">State PCS / Police / TET</option>
+                <option value="JEE / NEET / GATE">JEE / NEET / GATE</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gate-pf-lang">Default Question Language <span class="req">*</span></label>
+              <select id="gate-pf-lang" required>
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="remember">Remember Last Used</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="submit" class="btn btn-primary" id="btn-gate-save-profile">💾 Save Profile &amp; Enter StarMock Pro</button>
+          </div>
+          <div class="switch-auth-row">
+            <button type="button" class="link-btn" id="btn-pf-signout">Sign Out / Switch Account</button>
+          </div>
+        </form>
+
+        <div class="modal-lock-note" id="modalLockNote"></div>
+      </div>
     </div>
   </div>
 
 <script>
 (function() {
+  /* =========================================================================
+   * 1. THEME MODE (Persisted & Synced to app.html via starmock_theme_mode_v45)
+   * ========================================================================= */
+  var THEME_KEY = "starmock_theme_mode_v45";
+  var DARK_KEY = "cbt_dark_mode";
+
+  function applyTheme(mode) {
+    var m = (mode || "light").toLowerCase();
+    if (m !== "dark" && m !== "amoled") m = "light";
+    document.body.classList.remove("dark", "amoled");
+    if (m === "amoled") document.body.classList.add("dark", "amoled");
+    else if (m === "dark") document.body.classList.add("dark");
+    try {
+      localStorage.setItem(THEME_KEY, m);
+      localStorage.setItem(DARK_KEY, (m === "dark" || m === "amoled") ? "true" : "false");
+    } catch (e) {}
+    var btns = document.querySelectorAll("[data-theme-choice]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-theme-choice") === m);
+    }
+  }
+
+  (function initTheme() {
+    var saved = "light";
+    try {
+      var t = (localStorage.getItem(THEME_KEY) || "").toLowerCase();
+      if (t === "amoled" || t === "dark" || t === "light") saved = t;
+      else if (localStorage.getItem(DARK_KEY) === "true") saved = "dark";
+    } catch (e) {}
+    applyTheme(saved);
+    var btns = document.querySelectorAll("[data-theme-choice]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function() {
+        applyTheme(this.getAttribute("data-theme-choice"));
+      });
+    }
+  })();
+
+  /* =========================================================================
+   * 2. STICKY MOBILE MENU, SCROLL PROGRESS BAR & BACK-TO-TOP (#5, #13)
+   * ========================================================================= */
+  var mobileMenuBtn = document.getElementById("btn-mobile-menu");
+  var mobileDrawer = document.getElementById("mobileDrawer");
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener("click", function() {
+      mobileDrawer.classList.toggle("open");
+    });
+    var drawerLinks = mobileDrawer.querySelectorAll("a");
+    for (var d = 0; d < drawerLinks.length; d++) {
+      drawerLinks[d].addEventListener("click", function() {
+        mobileDrawer.classList.remove("open");
+      });
+    }
+  }
+
+  var scrollProgressBar = document.getElementById("scrollProgressBar");
+  var btnBackToTop = document.getElementById("btnBackToTop");
+  function updateScrollUI() {
+    var doc = document.documentElement;
+    var scrollTop = window.pageYOffset || doc.scrollTop || 0;
+    var maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
+    if (scrollProgressBar) {
+      var pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      scrollProgressBar.style.width = pct.toFixed(2) + "%";
+    }
+    if (btnBackToTop) {
+      btnBackToTop.classList.toggle("show", scrollTop > 420);
+    }
+  }
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
+  if (btnBackToTop) {
+    btnBackToTop.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* =========================================================================
+   * 3. INTERACTIVE CBT PREVIEW WIDGET (#1)
+   * ========================================================================= */
+  var demoQuestions = [
+    {
+      section: { en: "Quant • Inline SVG", hi: "गणित • SVG चित्र" },
+      text: {
+        en: "The angle of elevation of the top of a tower from a point on the ground 20√3 m away from its foot is 30°. What is the height (h) of the tower?",
+        hi: "एक मीनार के पाद से 20√3 मीटर दूर स्थित बिंदु से उसके शिखर का उन्नयन कोण 30° है। मीनार की ऊँचाई (h) ज्ञात कीजिए?"
+      },
+      extra: '<div class="cbt-svg-wrap" aria-label="Right triangle height and distance diagram">' +
+        '<svg width="240" height="128" viewBox="0 0 240 128" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<line x1="25" y1="102" x2="164" y2="102" stroke="#2563eb" stroke-width="2.5"/>' +
+          '<line x1="164" y1="102" x2="164" y2="22" stroke="#16a34a" stroke-width="3"/>' +
+          '<line x1="25" y1="102" x2="164" y2="22" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>' +
+          '<rect x="152" y="90" width="12" height="12" stroke="#16a34a" stroke-width="1.5" fill="none"/>' +
+          '<path d="M53 102 A28 28 0 0 0 49.2 88" stroke="#d97706" stroke-width="2" fill="none"/>' +
+          '<text x="58" y="96" font-size="12" font-weight="700">30°</text>' +
+          '<text x="72" y="120" font-size="12" font-weight="700">20√3 m</text>' +
+          '<text x="173" y="66" font-size="13" font-weight="800">h = ?</text>' +
+        '</svg></div>',
+      opts: [
+        { k: "w", en: "10 m", hi: "10 मीटर" },
+        { k: "x", en: "20 m", hi: "20 मीटर" },
+        { k: "y", en: "20√3 m", hi: "20√3 मीटर" },
+        { k: "z", en: "40 m", hi: "40 मीटर" }
+      ],
+      ans: "x",
+      sol: {
+        en: "Correct Answer: (x) 20 m. Using tan 30° = h / (20√3) ⇒ 1/√3 = h / (20√3) ⇒ h = 20 m.",
+        hi: "सही उत्तर: (x) 20 मीटर। tan 30° = h / (20√3) ⇒ 1/√3 = h / (20√3) ⇒ h = 20 मीटर।"
+      }
+    },
+    {
+      section: { en: "Algebra • Formula", hi: "बीजगणित • सूत्र" },
+      text: {
+        en: "If the relation below holds true, find the value of x² + 1/x²:",
+        hi: "यदि नीचे दिया गया संबंध सत्य है, तो x² + 1/x² का मान ज्ञात कीजिए:"
+      },
+      extra: '<div class="cbt-math-box">x + <sup>1</sup>⁄<sub>x</sub> = 5 &nbsp; ⇒ &nbsp; x² + <sup>1</sup>⁄<sub>x²</sub> = ?</div>',
+      opts: [
+        { k: "w", en: "25", hi: "25" },
+        { k: "x", en: "27", hi: "27" },
+        { k: "y", en: "23", hi: "23" },
+        { k: "z", en: "21", hi: "21" }
+      ],
+      ans: "y",
+      sol: {
+        en: "Correct Answer: (y) 23. Squaring both sides: (x + 1/x)² = x² + 1/x² + 2 = 25 ⇒ x² + 1/x² = 23.",
+        hi: "सही उत्तर: (y) 23। दोनों पक्षों का वर्ग करने पर: x² + 1/x² + 2 = 25 ⇒ x² + 1/x² = 23।"
+      }
+    },
+    {
+      section: { en: "General Awareness", hi: "सामान्य जागरूकता" },
+      text: {
+        en: "Which feature lets you import mock tests from your own books and PDFs into StarMock Pro?",
+        hi: "StarMock Pro में आप अपनी पुस्तकों और PDF से मॉक टेस्ट किस फ़ाइल फ़ॉर्मेट द्वारा लोड कर सकते हैं?"
+      },
+      extra: "",
+      opts: [
+        { k: "w", en: "Paid coaching coupon", hi: "पेड कोचिंग कूपन" },
+        { k: "x", en: "AI-generated .txt file", hi: "AI द्वारा निर्मित .txt फ़ाइल" },
+        { k: "y", en: "Locked DVD disc", hi: "लॉक्ड DVD डिस्क" },
+        { k: "z", en: "Manual paper entry", hi: "मैन्युअल कागज़ प्रविष्टि" }
+      ],
+      ans: "x",
+      sol: {
+        en: "Correct Answer: (x) AI-generated .txt file. Use the built-in master template with ChatGPT, Gemini, or Claude to turn any PDF into a StarMock .txt bank.",
+        hi: "सही उत्तर: (x) AI द्वारा निर्मित .txt फ़ाइल। ChatGPT, Gemini या Claude के साथ मास्टर टेम्पलेट का उपयोग करके किसी भी PDF को .txt बैंक में बदलें।"
+      }
+    }
+  ];
+
+  var demoIdx = 0;
+  var demoLang = "en";
+  var demoState = demoQuestions.map(function() {
+    return { visited: false, selected: "", review: false, showSol: false };
+  });
+  demoState[0].visited = true;
+
+  var cbtQNum = document.getElementById("cbtQNum");
+  var cbtQSection = document.getElementById("cbtQSection");
+  var cbtQText = document.getElementById("cbtQText");
+  var cbtQExtra = document.getElementById("cbtQExtra");
+  var cbtOpts = document.getElementById("cbtOpts");
+  var cbtSolBox = document.getElementById("cbtSolBox");
+  var cbtPalette = document.getElementById("cbtPalette");
+  var cbtAnsweredCount = document.getElementById("cbtAnsweredCount");
+  var cbtDemoScore = document.getElementById("cbtDemoScore");
+  var cbtLangEn = document.getElementById("cbtLangEn");
+  var cbtLangHi = document.getElementById("cbtLangHi");
+  var cbtBtnPrev = document.getElementById("cbtBtnPrev");
+  var cbtBtnNext = document.getElementById("cbtBtnNext");
+  var cbtBtnClear = document.getElementById("cbtBtnClear");
+  var cbtBtnReview = document.getElementById("cbtBtnReview");
+  var cbtBtnSol = document.getElementById("cbtBtnSol");
+
+  function renderDemo() {
+    if (!cbtQNum || !cbtOpts) return;
+    var q = demoQuestions[demoIdx];
+    var st = demoState[demoIdx];
+    st.visited = true;
+
+    cbtLangEn.classList.toggle("active", demoLang === "en");
+    cbtLangHi.classList.toggle("active", demoLang === "hi");
+    cbtQNum.textContent = (demoLang === "hi" ? "प्रश्न " : "Question ") + (demoIdx + 1) + (demoLang === "hi" ? " / " : " of ") + demoQuestions.length;
+    cbtQSection.textContent = q.section[demoLang];
+    cbtQText.textContent = q.text[demoLang];
+    cbtQExtra.innerHTML = q.extra || "";
+
+    cbtOpts.innerHTML = "";
+    q.opts.forEach(function(opt) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cbt-opt-btn";
+      if (st.selected === opt.k) btn.classList.add("selected");
+      if (st.showSol) {
+        if (opt.k === q.ans) btn.classList.add("correct");
+        else if (st.selected === opt.k && opt.k !== q.ans) btn.classList.add("wrong");
+      }
+      var keySpan = document.createElement("span");
+      keySpan.className = "cbt-opt-key";
+      keySpan.textContent = opt.k;
+      var txtSpan = document.createElement("span");
+      txtSpan.textContent = opt[demoLang];
+      btn.appendChild(keySpan);
+      btn.appendChild(txtSpan);
+      btn.addEventListener("click", function() {
+        st.selected = opt.k;
+        renderDemo();
+      });
+      cbtOpts.appendChild(btn);
+    });
+
+    cbtSolBox.classList.toggle("visible", st.showSol);
+    cbtSolBox.textContent = st.showSol ? q.sol[demoLang] : "";
+    cbtBtnSol.textContent = st.showSol ? "🙈 Hide Solution" : "💡 Show Solution";
+    cbtBtnReview.textContent = st.review ? "Unmark Review" : "Mark Review";
+    cbtBtnPrev.disabled = (demoIdx === 0);
+
+    var answered = 0;
+    var score = 0;
+    cbtPalette.innerHTML = "";
+    demoState.forEach(function(s, i) {
+      if (s.selected) {
+        answered += 1;
+        score += (s.selected === demoQuestions[i].ans) ? 2 : -0.5;
+      }
+      var pb = document.createElement("button");
+      pb.type = "button";
+      pb.className = "pal-btn";
+      pb.textContent = String(i + 1);
+      if (i === demoIdx) pb.classList.add("current");
+      if (s.review && s.selected) pb.classList.add("st-ans-review");
+      else if (s.review) pb.classList.add("st-review");
+      else if (s.selected) pb.classList.add("st-answered");
+      else if (s.visited) pb.classList.add("st-not-answered");
+      pb.addEventListener("click", function() {
+        demoIdx = i;
+        renderDemo();
+      });
+      cbtPalette.appendChild(pb);
+    });
+    cbtAnsweredCount.textContent = answered + " / " + demoQuestions.length + " Answered";
+    cbtDemoScore.textContent = "Demo Score: " + score.toFixed(1) + " / " + (demoQuestions.length * 2);
+  }
+
+  if (cbtLangEn) cbtLangEn.addEventListener("click", function() { demoLang = "en"; renderDemo(); });
+  if (cbtLangHi) cbtLangHi.addEventListener("click", function() { demoLang = "hi"; renderDemo(); });
+  if (cbtBtnPrev) cbtBtnPrev.addEventListener("click", function() { if (demoIdx > 0) { demoIdx -= 1; renderDemo(); } });
+  if (cbtBtnNext) cbtBtnNext.addEventListener("click", function() { demoIdx = (demoIdx + 1) % demoQuestions.length; renderDemo(); });
+  if (cbtBtnClear) cbtBtnClear.addEventListener("click", function() { demoState[demoIdx].selected = ""; renderDemo(); });
+  if (cbtBtnReview) cbtBtnReview.addEventListener("click", function() { demoState[demoIdx].review = !demoState[demoIdx].review; renderDemo(); });
+  if (cbtBtnSol) cbtBtnSol.addEventListener("click", function() { demoState[demoIdx].showSol = !demoState[demoIdx].showSol; renderDemo(); });
+  renderDemo();
+
+  /* =========================================================================
+   * 4. 3-STAGE INTERACTIVE WORKFLOW TABS (#8)
+   * ========================================================================= */
+  var wfBtns = document.querySelectorAll("[data-wf-tab]");
+  for (var w = 0; w < wfBtns.length; w++) {
+    wfBtns[w].addEventListener("click", function() {
+      var target = this.getAttribute("data-wf-tab");
+      for (var j = 0; j < wfBtns.length; j++) wfBtns[j].classList.remove("active");
+      this.classList.add("active");
+      var panels = document.querySelectorAll(".wf-panel");
+      for (var k = 0; k < panels.length; k++) {
+        panels[k].classList.toggle("active", panels[k].id === "wf-panel-" + target);
+      }
+    });
+  }
+
+  /* =========================================================================
+   * 5. FAQ ACCORDION (#3)
+   * ========================================================================= */
+  var faqButtons = document.querySelectorAll(".faq-q");
+  for (var f = 0; f < faqButtons.length; f++) {
+    faqButtons[f].addEventListener("click", function() {
+      var item = this.parentNode;
+      var willOpen = !item.classList.contains("open");
+      item.classList.toggle("open", willOpen);
+      this.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  }
+
+  /* =========================================================================
+   * 6. ONE-CLICK SHARE / COPY LINK (#12)
+   * ========================================================================= */
+  var shareUrl = /^https?:/i.test(window.location.href)
+    ? (window.location.origin + window.location.pathname)
+    : "https://stareye-yt.github.io/starmock-pro/";
+  var shareToast = document.getElementById("shareToast");
+  var waBtn = document.getElementById("btn-share-whatsapp");
+  if (waBtn) {
+    var waText = "Check out StarMock Pro v5.0 — turn any book, PDF, or notes into a bilingual TCS-style CBT mock test with AI & cloud sync: " + shareUrl;
+    waBtn.href = "https://wa.me/?text=" + encodeURIComponent(waText);
+  }
+  function copySiteLink() {
+    var done = function() {
+      if (shareToast) {
+        shareToast.textContent = "✓ Site link copied! Ready to paste in your study group.";
+        setTimeout(function() { if (shareToast) shareToast.textContent = ""; }, 3500);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(done).catch(function() {
+        fallbackCopy(done);
+      });
+    } else {
+      fallbackCopy(done);
+    }
+  }
+  function fallbackCopy(cb) {
+    var ta = document.createElement("textarea");
+    ta.value = shareUrl;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+  var copyBtn = document.getElementById("btn-share-copy");
+  var footerCopyBtn = document.getElementById("btn-footer-share");
+  if (copyBtn) copyBtn.addEventListener("click", copySiteLink);
+  if (footerCopyBtn) footerCopyBtn.addEventListener("click", copySiteLink);
+
+  /* =========================================================================
+   * 7. POPUP AUTH MODAL + SUPABASE CLOUD VAULT + MULTI-ACCOUNT ISOLATION
+   *    (Preserves every verified auth, domain, profile, recovery & loader rule)
+   * ========================================================================= */
   var SUPABASE_URL = "https://jxbwanukeoarklduzodp.supabase.co";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp4YndhbnVrZW9hcmtsZHV6b2RwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODQ1MDgsImV4cCI6MjExMzg2MDUwOH0.J7l0QQ250hWit5xO2XYKqMxsfGAm_ljdX9lldYpV44s";
   var APP_BUCKET = "starmock-app";
@@ -526,13 +2803,8 @@
     "starmock_cloud_autosync_v1": true
   };
 
-  try {
-    var theme = (localStorage.getItem("starmock_theme_mode_v45") || "").toLowerCase();
-    if (theme === "amoled") document.body.classList.add("dark", "amoled");
-    else if (theme === "dark" || localStorage.getItem("cbt_dark_mode") === "true") document.body.classList.add("dark");
-  } catch (e) {}
-
   var authMode = "signin"; // "signin" | "signup"
+  var currentView = "auth"; // "loader" | "auth" | "forgot" | "recovery" | "profile"
   var activeGateUser = null;
   var pendingPhotoDataUrl = "";
   var resendCooldownTimer = null;
@@ -544,6 +2816,9 @@
     }
   } catch (e) {}
 
+  var modalBackdrop = document.getElementById("authModalBackdrop");
+  var btnCloseModal = document.getElementById("btnCloseAuthModal");
+  var modalLockNote = document.getElementById("modalLockNote");
   var statusEl = document.getElementById("gate-status");
   var loaderEl = document.getElementById("gate-loader");
   var loaderTextEl = document.getElementById("gate-loader-text");
@@ -591,6 +2866,72 @@
   var pfLangEl = document.getElementById("gate-pf-lang");
   var btnSaveProfile = document.getElementById("btn-gate-save-profile");
   var btnPfSignOut = document.getElementById("btn-pf-signout");
+
+  // Smart Modal Safety (#11): Allow Esc/Backdrop close only in auth/forgot views
+  function isModalCloseLocked() {
+    if (currentView === "profile" || currentView === "recovery") return true;
+    if (currentView === "loader" && loaderActionsEl.style.display !== "flex") return true;
+    return false;
+  }
+
+  function showLockWarning() {
+    if (!modalLockNote) return;
+    if (currentView === "profile") {
+      modalLockNote.textContent = "Complete your one-time profile setup (or click Sign Out) before closing.";
+    } else if (currentView === "recovery") {
+      modalLockNote.textContent = "Please set your new password to finish account recovery.";
+    } else {
+      modalLockNote.textContent = "Please wait while your session unlocks…";
+    }
+    modalLockNote.style.display = "block";
+    setTimeout(function() { if (modalLockNote) modalLockNote.style.display = "none"; }, 3200);
+  }
+
+  function openAuthModal(preferredMode) {
+    if (!modalBackdrop) return;
+    if (currentView === "auth" && (preferredMode === "signin" || preferredMode === "signup")) {
+      applyAuthMode(preferredMode);
+    }
+    if (modalLockNote) modalLockNote.style.display = "none";
+    modalBackdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (currentView === "auth" && emailEl && !emailEl.value) {
+      setTimeout(function() { try { emailEl.focus(); } catch (e) {} }, 60);
+    }
+  }
+
+  function closeAuthModal(force) {
+    if (!modalBackdrop) return;
+    if (!force && isModalCloseLocked()) {
+      showLockWarning();
+      return;
+    }
+    modalBackdrop.classList.remove("open");
+    document.body.style.overflow = "";
+    if (modalLockNote) modalLockNote.style.display = "none";
+  }
+
+  if (btnCloseModal) {
+    btnCloseModal.addEventListener("click", function() { closeAuthModal(false); });
+  }
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener("click", function(ev) {
+      if (ev.target === modalBackdrop) closeAuthModal(false);
+    });
+  }
+  document.addEventListener("keydown", function(ev) {
+    if (ev.key === "Escape" && modalBackdrop && modalBackdrop.classList.contains("open")) {
+      closeAuthModal(false);
+    }
+  });
+
+  ["btn-nav-auth", "btn-hero-auth", "btn-preview-auth", "btn-bottom-auth", "btn-footer-auth"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function() {
+      if (mobileDrawer) mobileDrawer.classList.remove("open");
+      openAuthModal();
+    });
+  });
 
   function bindPwToggle(btnId, inputEl) {
     var btn = document.getElementById(btnId);
@@ -649,13 +2990,13 @@
     emailDomainHintEl.style.display = "block";
     var val = (emailEl.value || "").trim();
     if (!val) {
-      emailDomainHintEl.style.color = "var(--muted)";
+      emailDomainHintEl.style.color = "var(--muted-soft)";
       emailDomainHintEl.textContent = "Allowed providers: " + TRUSTED_EMAIL_DOMAINS.join(", ");
       return;
     }
     var dom = extractEmailDomain(val);
     if (!dom) {
-      emailDomainHintEl.style.color = "var(--muted)";
+      emailDomainHintEl.style.color = "var(--muted-soft)";
       emailDomainHintEl.textContent = "Enter a valid email (Allowed: gmail.com, outlook.com, hotmail.com, live.com, yahoo.com, yahoo.co.in, icloud.com, proton.me, protonmail.com, zoho.com).";
       return;
     }
@@ -700,6 +3041,7 @@
   }
 
   function setView(viewName, loaderMsg, showErrorActions) {
+    currentView = viewName;
     loaderEl.style.display = (viewName === "loader") ? "block" : "none";
     formEl.style.display = (viewName === "auth") ? "block" : "none";
     forgotFormEl.style.display = (viewName === "forgot") ? "block" : "none";
@@ -707,6 +3049,9 @@
     pfFormEl.style.display = (viewName === "profile") ? "block" : "none";
     if (loaderMsg) loaderTextEl.textContent = loaderMsg;
     loaderActionsEl.style.display = showErrorActions ? "flex" : "none";
+    if (btnCloseModal) {
+      btnCloseModal.style.opacity = isModalCloseLocked() ? "0.45" : "1";
+    }
   }
 
   function setButtonsDisabled(disabled) {
@@ -845,6 +3190,7 @@
     updateGateAvatarPreview();
     setStatus("info", "One-time setup: Please complete your profile details to continue.");
     setView("profile");
+    openAuthModal();
   }
 
   function openRecoveryPasswordStep(user) {
@@ -855,18 +3201,24 @@
     if (recPw2El) recPw2El.value = "";
     setStatus("info", "Please enter a new password for your account.");
     setView("recovery");
+    openAuthModal();
   }
 
   applyAuthMode("signin");
+  setView("auth");
 
   // Handle auth errors in URL hash cleanly (e.g. expired confirmation link)
+  var hasAuthHashError = false;
   try {
     if (window.location.hash && window.location.hash.indexOf("error=") !== -1) {
+      hasAuthHashError = true;
       var hp = new URLSearchParams(window.location.hash.slice(1));
       var errDesc = hp.get("error_description") || hp.get("error") || "Authentication link invalid or expired.";
       applyAuthMode("signin");
+      setView("auth");
       setStatus("error", errDesc.replace(/\+/g, " ") + " Enter your email below and click Resend Verification Email.");
       showResendBox(true);
+      openAuthModal("signin");
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
   } catch (e) {}
@@ -917,6 +3269,7 @@
 
     setStatus("", "");
     setView("loader", "Unlocking StarMock Pro for " + (user && user.email ? user.email : "your account") + "...", false);
+    openAuthModal();
     try {
       var appHtml = "";
       try {
@@ -946,11 +3299,30 @@
       var msg = (err && err.message) ? err.message : "Failed to load application bundle.";
       setStatus("error", "Unable to unlock app: " + msg);
       setView("loader", "App bundle unavailable.", true);
+      openAuthModal();
     }
   }
 
+  function hasPotentialStoredSession() {
+    try {
+      if (window.location.hash && (window.location.hash.indexOf("access_token=") !== -1 || window.location.hash.indexOf("type=recovery") !== -1)) {
+        return true;
+      }
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || "";
+        if (k.indexOf("sb-") === 0 && k.indexOf("-auth-token") !== -1) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  // Returning User Auto-Enter (#2)
   async function boot() {
-    setView("loader", "Checking active session...", false);
+    if (hasAuthHashError) return;
+    if (hasPotentialStoredSession()) {
+      setView("loader", "Checking active session...", false);
+      openAuthModal();
+    }
     try {
       var res = await sb.auth.getSession();
       if (res.data && res.data.session && res.data.session.user) {
@@ -964,6 +3336,9 @@
     } catch (e) {}
     applyAuthMode("signin");
     setView("auth");
+    if (modalBackdrop && modalBackdrop.classList.contains("open") && !hasAuthHashError) {
+      closeAuthModal(true);
+    }
   }
 
   btnToggleMode.addEventListener("click", function() {
@@ -977,7 +3352,6 @@
 
   if (btnQuickSignup) {
     btnQuickSignup.addEventListener("click", function() {
-      // Keeps emailEl and passEl values pre-filled when switching after failed Sign In
       setStatus("info", "Review your email & password below, then click Create New Account.");
       showResendBox(false);
       applyAuthMode("signup");
