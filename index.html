@@ -157,6 +157,13 @@
   .btn-success:hover:not(:disabled) {
     background: var(--success-hover);
   }
+  .btn-warning {
+    background: #d97706;
+    color: #ffffff;
+  }
+  .btn-warning:hover:not(:disabled) {
+    background: #b45309;
+  }
   .btn-secondary {
     background: transparent;
     color: var(--text);
@@ -229,12 +236,15 @@
           <label for="gate-password">Password</label>
           <input type="password" id="gate-password" placeholder="Enter password (min 6 chars)" autocomplete="current-password" required>
         </div>
+        <div id="gate-resend-box" style="display:none;margin-bottom:10px;">
+          <button type="button" class="btn btn-warning" id="btn-gate-resend-main" style="width:100%;">📧 Resend Verification Email</button>
+        </div>
         <div class="btn-row">
           <button type="submit" class="btn btn-primary" id="btn-gate-signin">🔐 Sign In</button>
           <button type="button" class="btn btn-success" id="btn-gate-signup">✨ Create Account</button>
         </div>
         <div class="gate-links">
-          <span>Protected Cloud Edition</span>
+          <button type="button" class="link-btn" id="btn-gate-resend-link">Resend verification</button>
           <button type="button" class="link-btn" id="btn-gate-reset">Forgot password?</button>
         </div>
       </form>
@@ -264,8 +274,12 @@
   var btnSignIn = document.getElementById("btn-gate-signin");
   var btnSignUp = document.getElementById("btn-gate-signup");
   var btnReset = document.getElementById("btn-gate-reset");
+  var btnResendMain = document.getElementById("btn-gate-resend-main");
+  var btnResendLink = document.getElementById("btn-gate-resend-link");
+  var resendBoxEl = document.getElementById("gate-resend-box");
   var btnRetry = document.getElementById("btn-retry-unlock");
   var btnSignOut = document.getElementById("btn-signout-gate");
+  var resendCooldownTimer = null;
 
   function setStatus(type, msg) {
     if (!msg) {
@@ -275,6 +289,10 @@
     }
     statusEl.className = "status-box " + type;
     statusEl.textContent = msg;
+  }
+
+  function showResendBox(show) {
+    if (resendBoxEl) resendBoxEl.style.display = show ? "block" : "none";
   }
 
   function setLoading(isLoading, msg, showErrorActions) {
@@ -288,6 +306,8 @@
     btnSignIn.disabled = disabled;
     btnSignUp.disabled = disabled;
     btnReset.disabled = disabled;
+    if (btnResendMain && !resendCooldownTimer) btnResendMain.disabled = disabled;
+    if (btnResendLink && !resendCooldownTimer) btnResendLink.disabled = disabled;
   }
 
   // Handle auth errors in URL hash cleanly (e.g. expired confirmation link)
@@ -295,7 +315,8 @@
     if (window.location.hash && window.location.hash.indexOf("error=") !== -1) {
       var hp = new URLSearchParams(window.location.hash.slice(1));
       var errDesc = hp.get("error_description") || hp.get("error") || "Authentication link invalid or expired.";
-      setStatus("error", errDesc.replace(/\+/g, " ") + " Please sign in below.");
+      setStatus("error", errDesc.replace(/\+/g, " ") + " Enter your email below and click Resend Verification Email.");
+      showResendBox(true);
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
   } catch (e) {}
@@ -359,9 +380,16 @@
     try {
       var res = await sb.auth.signInWithPassword({ email: email, password: password });
       if (res.error) throw res.error;
+      showResendBox(false);
       await unlockAndMountApp(res.data.user);
     } catch (err) {
-      setStatus("error", (err && err.message) ? err.message : "Sign-in failed.");
+      var errMsg = (err && err.message) ? err.message : "Sign-in failed.";
+      if (/confirm|verif|not confirmed/i.test(errMsg)) {
+        showResendBox(true);
+        setStatus("error", errMsg + " Click 'Resend Verification Email' below to get a new link.");
+      } else {
+        setStatus("error", errMsg);
+      }
     } finally {
       setButtonsDisabled(false);
     }
@@ -387,9 +415,11 @@
       });
       if (res.error) throw res.error;
       if (res.data && res.data.session && res.data.user) {
+        showResendBox(false);
         await unlockAndMountApp(res.data.user);
       } else {
-        setStatus("success", "Account created! Check your email to confirm, then sign in.");
+        showResendBox(true);
+        setStatus("success", "Account created! Check your email to confirm, then sign in (or click Resend Verification Email below).");
       }
     } catch (err) {
       setStatus("error", (err && err.message) ? err.message : "Could not create account.");
@@ -397,6 +427,72 @@
       setButtonsDisabled(false);
     }
   });
+
+  function startResendCooldown(seconds) {
+    if (resendCooldownTimer) clearInterval(resendCooldownTimer);
+    var left = seconds;
+    var updateBtns = function() {
+      if (left > 0) {
+        if (btnResendMain) {
+          btnResendMain.disabled = true;
+          btnResendMain.textContent = "⏳ Resend available in " + left + "s";
+        }
+        if (btnResendLink) {
+          btnResendLink.disabled = true;
+          btnResendLink.textContent = "Resend (" + left + "s)";
+        }
+      } else {
+        clearInterval(resendCooldownTimer);
+        resendCooldownTimer = null;
+        if (btnResendMain) {
+          btnResendMain.disabled = false;
+          btnResendMain.textContent = "📧 Resend Verification Email";
+        }
+        if (btnResendLink) {
+          btnResendLink.disabled = false;
+          btnResendLink.textContent = "Resend verification";
+        }
+      }
+    };
+    updateBtns();
+    resendCooldownTimer = setInterval(function() {
+      left -= 1;
+      updateBtns();
+    }, 1000);
+  }
+
+  async function handleResendVerification() {
+    var email = (emailEl.value || "").trim();
+    if (!email) {
+      showResendBox(true);
+      setStatus("error", "Enter your email address first, then click Resend Verification Email.");
+      emailEl.focus();
+      return;
+    }
+    setButtonsDisabled(true);
+    setStatus("info", "Resending verification email to " + email + "...");
+    try {
+      var redirectUrl = /^https?:/i.test(window.location.href)
+        ? (window.location.origin + window.location.pathname)
+        : undefined;
+      var res = await sb.auth.resend({
+        type: "signup",
+        email: email,
+        options: redirectUrl ? { emailRedirectTo: redirectUrl } : undefined
+      });
+      if (res.error) throw res.error;
+      showResendBox(true);
+      setStatus("success", "Verification email resent to " + email + ". Please check your inbox and spam folder.");
+      startResendCooldown(60);
+    } catch (err) {
+      setStatus("error", (err && err.message) ? err.message : "Could not resend verification email.");
+    } finally {
+      setButtonsDisabled(false);
+    }
+  }
+
+  if (btnResendMain) btnResendMain.addEventListener("click", handleResendVerification);
+  if (btnResendLink) btnResendLink.addEventListener("click", handleResendVerification);
 
   btnReset.addEventListener("click", async function() {
     var email = (emailEl.value || "").trim();
