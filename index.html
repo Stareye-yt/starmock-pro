@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StarMock Pro v5.0 — Sign Up &amp; Sign In</title>
+<title>StarMock Pro v5.0 — Sign In &amp; Sign Up</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="shortcut icon" href="favicon.png">
@@ -145,6 +145,31 @@
   .field select:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  }
+  .pw-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .pw-wrap input {
+    padding-right: 40px;
+  }
+  .pw-toggle-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    padding: 4px 5px;
+    border-radius: 4px;
+  }
+  .pw-toggle-btn:hover {
+    color: var(--text);
   }
   .grid-2 {
     display: grid;
@@ -317,10 +342,10 @@
         </div>
       </div>
 
-      <!-- AUTH VIEW (Defaults to Create New Account first, toggleable to Sign In) -->
+      <!-- MAIN AUTH VIEW (Defaults to Sign In first, toggleable to Create New Account) -->
       <form id="gate-form" onsubmit="return false;">
-        <div class="mode-heading" id="gate-mode-heading">Create New Account</div>
-        <div class="mode-sub" id="gate-mode-sub">Create your StarMock Pro ID to sync your mocks, attempts, and profile across devices.</div>
+        <div class="mode-heading" id="gate-mode-heading">Sign In to StarMock Pro</div>
+        <div class="mode-sub" id="gate-mode-sub">Enter your email and password to access your mocks and cloud sync.</div>
 
         <div class="field">
           <label for="gate-email">Email Address <span class="req">*</span></label>
@@ -328,32 +353,83 @@
         </div>
         <div class="field">
           <label for="gate-password">Password <span class="req">*</span></label>
-          <input type="password" id="gate-password" placeholder="Enter password (min 6 chars)" autocomplete="new-password" required>
+          <div class="pw-wrap">
+            <input type="password" id="gate-password" placeholder="Enter password (min 6 chars)" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle-btn" id="btn-toggle-gate-pw" title="Show/Hide Password" aria-label="Show or hide password">👁️</button>
+          </div>
         </div>
 
         <div id="gate-resend-box" style="display:none;margin-bottom:10px;">
           <button type="button" class="btn btn-warning" id="btn-gate-resend-main" style="width:100%;">📧 Resend Verification Email</button>
         </div>
 
+        <div id="gate-switch-signup-box" style="display:none;margin-bottom:10px;">
+          <button type="button" class="btn btn-success" id="btn-gate-quick-signup" style="width:100%;">✨ Create New Account with This Email</button>
+        </div>
+
         <div class="btn-row">
-          <button type="submit" class="btn btn-success" id="btn-gate-primary">✨ Create New Account</button>
+          <button type="submit" class="btn btn-primary" id="btn-gate-primary">🔐 Sign In</button>
         </div>
 
         <div class="switch-auth-row">
-          <span id="gate-switch-prefix">Already have an account?</span>
-          <button type="button" class="link-btn" id="btn-toggle-auth-mode">Sign In</button>
+          <span id="gate-switch-prefix">New user?</span>
+          <button type="button" class="link-btn" id="btn-toggle-auth-mode">Create New Account</button>
         </div>
 
         <div class="gate-links">
           <button type="button" class="link-btn" id="btn-gate-resend-link">Resend verification</button>
-          <button type="button" class="link-btn" id="btn-gate-reset">Forgot password?</button>
+          <button type="button" class="link-btn" id="btn-gate-forgot">Forgot password?</button>
         </div>
       </form>
 
-      <!-- FIRST-TIME PROFILE SETUP VIEW (Required once after registration / first login) -->
+      <!-- DEDICATED FORGOT PASSWORD VIEW (Email Only) -->
+      <form id="gate-forgot-form" style="display:none;" onsubmit="return false;">
+        <div class="mode-heading">Reset Your Password</div>
+        <div class="mode-sub">Enter your registered email address and we will send you a password recovery link.</div>
+
+        <div class="field">
+          <label for="gate-forgot-email">Email Address <span class="req">*</span></label>
+          <input type="email" id="gate-forgot-email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="btn-gate-send-reset">📩 Send Password Reset Link</button>
+        </div>
+
+        <div class="switch-auth-row">
+          <button type="button" class="link-btn" id="btn-forgot-back">← Back to Sign In</button>
+        </div>
+      </form>
+
+      <!-- DEDICATED RECOVERY PASSWORD UPDATE VIEW (Shown when opening email reset link) -->
+      <form id="gate-recovery-form" style="display:none;" onsubmit="return false;">
+        <div class="mode-heading">Set New Password</div>
+        <div class="mode-sub">Enter a new password for <strong id="gate-rec-email-lbl">your account</strong> to finish recovery.</div>
+
+        <div class="field">
+          <label for="gate-rec-pw">New Password <span class="req">*</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="gate-rec-pw" placeholder="Min 6 characters" autocomplete="new-password" required>
+            <button type="button" class="pw-toggle-btn" id="btn-toggle-rec-pw" title="Show/Hide Password" aria-label="Show or hide password">👁️</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="gate-rec-pw2">Confirm New Password <span class="req">*</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="gate-rec-pw2" placeholder="Re-enter new password" autocomplete="new-password" required>
+            <button type="button" class="pw-toggle-btn" id="btn-toggle-rec-pw2" title="Show/Hide Password" aria-label="Show or hide password">👁️</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="btn-gate-save-rec-pw">🔑 Save Password &amp; Continue</button>
+        </div>
+      </form>
+
+      <!-- FIRST-TIME PROFILE SETUP VIEW (Required once after creating new account / first login) -->
       <form id="gate-profile-form" style="display:none;" onsubmit="return false;">
         <div class="mode-heading">Complete Your Profile</div>
-        <div class="mode-sub">Required once on first setup (<strong id="gate-pf-email-lbl"></strong>). Your name auto-fills Candidate Name in exams.</div>
+        <div class="mode-sub">Required once for <strong id="gate-pf-email-lbl"></strong>. Your name auto-fills Candidate Name in exams.</div>
 
         <div class="photo-upload-row">
           <div class="pf-avatar-preview" id="gate-pf-avatar-preview">SM</div>
@@ -455,17 +531,27 @@
     else if (theme === "dark" || localStorage.getItem("cbt_dark_mode") === "true") document.body.classList.add("dark");
   } catch (e) {}
 
-  var authMode = "signup"; // "signup" | "signin"
+  var authMode = "signin"; // "signin" | "signup"
   var activeGateUser = null;
   var pendingPhotoDataUrl = "";
   var resendCooldownTimer = null;
+  var isRecoveryFlow = false;
+
+  try {
+    if (window.location.hash && window.location.hash.indexOf("type=recovery") !== -1) {
+      isRecoveryFlow = true;
+    }
+  } catch (e) {}
 
   var statusEl = document.getElementById("gate-status");
   var loaderEl = document.getElementById("gate-loader");
   var loaderTextEl = document.getElementById("gate-loader-text");
   var loaderActionsEl = document.getElementById("gate-loader-actions");
   var formEl = document.getElementById("gate-form");
+  var forgotFormEl = document.getElementById("gate-forgot-form");
+  var recFormEl = document.getElementById("gate-recovery-form");
   var pfFormEl = document.getElementById("gate-profile-form");
+
   var modeHeadingEl = document.getElementById("gate-mode-heading");
   var modeSubEl = document.getElementById("gate-mode-sub");
   var emailEl = document.getElementById("gate-email");
@@ -473,12 +559,23 @@
   var btnPrimary = document.getElementById("btn-gate-primary");
   var btnToggleMode = document.getElementById("btn-toggle-auth-mode");
   var switchPrefixEl = document.getElementById("gate-switch-prefix");
-  var btnReset = document.getElementById("btn-gate-reset");
+  var btnForgotLink = document.getElementById("btn-gate-forgot");
   var btnResendMain = document.getElementById("btn-gate-resend-main");
   var btnResendLink = document.getElementById("btn-gate-resend-link");
   var resendBoxEl = document.getElementById("gate-resend-box");
+  var switchSignupBoxEl = document.getElementById("gate-switch-signup-box");
+  var btnQuickSignup = document.getElementById("btn-gate-quick-signup");
   var btnRetry = document.getElementById("btn-retry-unlock");
   var btnSignOut = document.getElementById("btn-signout-gate");
+
+  var forgotEmailEl = document.getElementById("gate-forgot-email");
+  var btnSendReset = document.getElementById("btn-gate-send-reset");
+  var btnForgotBack = document.getElementById("btn-forgot-back");
+
+  var recEmailLbl = document.getElementById("gate-rec-email-lbl");
+  var recPwEl = document.getElementById("gate-rec-pw");
+  var recPw2El = document.getElementById("gate-rec-pw2");
+  var btnSaveRecPw = document.getElementById("btn-gate-save-rec-pw");
 
   var pfEmailLbl = document.getElementById("gate-pf-email-lbl");
   var pfAvatarPreview = document.getElementById("gate-pf-avatar-preview");
@@ -494,6 +591,19 @@
   var btnSaveProfile = document.getElementById("btn-gate-save-profile");
   var btnPfSignOut = document.getElementById("btn-pf-signout");
 
+  function bindPwToggle(btnId, inputEl) {
+    var btn = document.getElementById(btnId);
+    if (!btn || !inputEl) return;
+    btn.addEventListener("click", function() {
+      var show = inputEl.type === "password";
+      inputEl.type = show ? "text" : "password";
+      btn.textContent = show ? "🙈" : "👁️";
+    });
+  }
+  bindPwToggle("btn-toggle-gate-pw", passEl);
+  bindPwToggle("btn-toggle-rec-pw", recPwEl);
+  bindPwToggle("btn-toggle-rec-pw2", recPw2El);
+
   function setStatus(type, msg) {
     if (!msg) {
       statusEl.className = "status-box";
@@ -508,9 +618,22 @@
     if (resendBoxEl) resendBoxEl.style.display = show ? "block" : "none";
   }
 
+  function showQuickSignupBox(show) {
+    if (switchSignupBoxEl) switchSignupBoxEl.style.display = show ? "block" : "none";
+  }
+
   function applyAuthMode(mode) {
-    authMode = (mode === "signin") ? "signin" : "signup";
-    if (authMode === "signup") {
+    authMode = (mode === "signup") ? "signup" : "signin";
+    showQuickSignupBox(false);
+    if (authMode === "signin") {
+      modeHeadingEl.textContent = "Sign In to StarMock Pro";
+      modeSubEl.textContent = "Enter your email and password to sign in to your account.";
+      passEl.setAttribute("autocomplete", "current-password");
+      btnPrimary.className = "btn btn-primary";
+      btnPrimary.textContent = "🔐 Sign In";
+      switchPrefixEl.textContent = "New user?";
+      btnToggleMode.textContent = "Create New Account";
+    } else {
       modeHeadingEl.textContent = "Create New Account";
       modeSubEl.textContent = "Create your StarMock Pro ID to sync your mocks, attempts, and profile across devices.";
       passEl.setAttribute("autocomplete", "new-password");
@@ -518,20 +641,14 @@
       btnPrimary.textContent = "✨ Create New Account";
       switchPrefixEl.textContent = "Already have an account?";
       btnToggleMode.textContent = "Sign In";
-    } else {
-      modeHeadingEl.textContent = "Sign In to StarMock Pro";
-      modeSubEl.textContent = "Welcome back! Sign in with your verified email and password.";
-      passEl.setAttribute("autocomplete", "current-password");
-      btnPrimary.className = "btn btn-primary";
-      btnPrimary.textContent = "🔐 Sign In";
-      switchPrefixEl.textContent = "New to StarMock Pro?";
-      btnToggleMode.textContent = "Create New Account";
     }
   }
 
   function setView(viewName, loaderMsg, showErrorActions) {
     loaderEl.style.display = (viewName === "loader") ? "block" : "none";
     formEl.style.display = (viewName === "auth") ? "block" : "none";
+    forgotFormEl.style.display = (viewName === "forgot") ? "block" : "none";
+    recFormEl.style.display = (viewName === "recovery") ? "block" : "none";
     pfFormEl.style.display = (viewName === "profile") ? "block" : "none";
     if (loaderMsg) loaderTextEl.textContent = loaderMsg;
     loaderActionsEl.style.display = showErrorActions ? "flex" : "none";
@@ -540,7 +657,10 @@
   function setButtonsDisabled(disabled) {
     btnPrimary.disabled = disabled;
     btnToggleMode.disabled = disabled;
-    btnReset.disabled = disabled;
+    if (btnForgotLink) btnForgotLink.disabled = disabled;
+    if (btnQuickSignup) btnQuickSignup.disabled = disabled;
+    if (btnSendReset) btnSendReset.disabled = disabled;
+    if (btnSaveRecPw) btnSaveRecPw.disabled = disabled;
     if (btnSaveProfile) btnSaveProfile.disabled = disabled;
     if (btnResendMain && !resendCooldownTimer) btnResendMain.disabled = disabled;
     if (btnResendLink && !resendCooldownTimer) btnResendLink.disabled = disabled;
@@ -672,7 +792,17 @@
     setView("profile");
   }
 
-  applyAuthMode("signup");
+  function openRecoveryPasswordStep(user) {
+    activeGateUser = user;
+    isRecoveryFlow = true;
+    if (recEmailLbl) recEmailLbl.textContent = (user && user.email) ? user.email : "your account";
+    if (recPwEl) recPwEl.value = "";
+    if (recPw2El) recPw2El.value = "";
+    setStatus("info", "Please enter a new password for your account.");
+    setView("recovery");
+  }
+
+  applyAuthMode("signin");
 
   // Handle auth errors in URL hash cleanly (e.g. expired confirmation link)
   try {
@@ -699,11 +829,16 @@
     }
   });
 
+  sb.auth.onAuthStateChange(function(event, session) {
+    if (event === "PASSWORD_RECOVERY" && session && session.user) {
+      openRecoveryPasswordStep(session.user);
+    }
+  });
+
   async function unlockAndMountApp(user) {
     if (user && user.id) {
       await ensureBrowserOwnerIsolation(user.id);
     }
-    // Sync user_metadata profile into localStorage if localStorage was empty on a new device
     var meta = (user && user.user_metadata) ? user.user_metadata : {};
     if (meta.profile_completed && meta.first_name) {
       saveLocalProfile({
@@ -764,29 +899,73 @@
     try {
       var res = await sb.auth.getSession();
       if (res.data && res.data.session && res.data.session.user) {
+        if (isRecoveryFlow) {
+          openRecoveryPasswordStep(res.data.session.user);
+          return;
+        }
         await unlockAndMountApp(res.data.session.user);
         return;
       }
     } catch (e) {}
+    applyAuthMode("signin");
     setView("auth");
   }
 
   btnToggleMode.addEventListener("click", function() {
     setStatus("", "");
-    applyAuthMode(authMode === "signup" ? "signin" : "signup");
+    showResendBox(false);
+    applyAuthMode(authMode === "signin" ? "signup" : "signin");
   });
+
+  if (btnQuickSignup) {
+    btnQuickSignup.addEventListener("click", function() {
+      // Keeps emailEl and passEl values pre-filled when switching after failed Sign In
+      setStatus("info", "Review your email & password below, then click Create New Account.");
+      showResendBox(false);
+      applyAuthMode("signup");
+    });
+  }
 
   formEl.addEventListener("submit", async function(e) {
     e.preventDefault();
     var email = (emailEl.value || "").trim();
     var password = passEl.value || "";
 
-    if (authMode === "signup") {
+    if (authMode === "signin") {
+      if (!email || !password) {
+        setStatus("error", "Please enter your email and password.");
+        return;
+      }
+      setButtonsDisabled(true);
+      showResendBox(false);
+      showQuickSignupBox(false);
+      setStatus("info", "Signing in...");
+      try {
+        var resIn = await sb.auth.signInWithPassword({ email: email, password: password });
+        if (resIn.error) throw resIn.error;
+        await unlockAndMountApp(resIn.data.user);
+      } catch (err) {
+        var errMsg = (err && err.message) ? err.message : "Sign-in failed.";
+        if (/confirm|verif|not confirmed/i.test(errMsg)) {
+          showResendBox(true);
+          setStatus("error", errMsg + " Click 'Resend Verification Email' below to get a new link.");
+        } else if (/invalid login credentials/i.test(errMsg)) {
+          showQuickSignupBox(true);
+          setStatus("error", "Account not found or wrong password. If you haven't registered yet, click 'Create New Account with This Email' below.");
+        } else {
+          setStatus("error", errMsg);
+        }
+      } finally {
+        setButtonsDisabled(false);
+      }
+    } else {
       if (!email || password.length < 6) {
         setStatus("error", "Please enter a valid email and a password of at least 6 characters.");
         return;
       }
       setButtonsDisabled(true);
+      showResendBox(false);
+      showQuickSignupBox(false);
       setStatus("info", "Creating your account...");
       try {
         var redirectUrl = /^https?:/i.test(window.location.href)
@@ -799,7 +978,6 @@
         });
         if (res.error) throw res.error;
         if (res.data && res.data.session && res.data.user) {
-          showResendBox(false);
           await ensureBrowserOwnerIsolation(res.data.user.id);
           openProfileSetupStep(res.data.user);
         } else {
@@ -812,29 +990,76 @@
       } finally {
         setButtonsDisabled(false);
       }
-    } else {
-      if (!email || !password) {
-        setStatus("error", "Please enter your email and password.");
-        return;
-      }
-      setButtonsDisabled(true);
-      setStatus("info", "Signing in...");
-      try {
-        var resIn = await sb.auth.signInWithPassword({ email: email, password: password });
-        if (resIn.error) throw resIn.error;
-        showResendBox(false);
-        await unlockAndMountApp(resIn.data.user);
-      } catch (err) {
-        var errMsg = (err && err.message) ? err.message : "Sign-in failed.";
-        if (/confirm|verif|not confirmed/i.test(errMsg)) {
-          showResendBox(true);
-          setStatus("error", errMsg + " Click 'Resend Verification Email' below to get a new link.");
-        } else {
-          setStatus("error", errMsg);
-        }
-      } finally {
-        setButtonsDisabled(false);
-      }
+    }
+  });
+
+  // Dedicated Forgot Password screen (Email only)
+  btnForgotLink.addEventListener("click", function() {
+    setStatus("", "");
+    forgotEmailEl.value = (emailEl.value || "").trim();
+    setView("forgot");
+    forgotEmailEl.focus();
+  });
+
+  btnForgotBack.addEventListener("click", function() {
+    setStatus("", "");
+    if ((forgotEmailEl.value || "").trim()) emailEl.value = forgotEmailEl.value.trim();
+    applyAuthMode("signin");
+    setView("auth");
+  });
+
+  forgotFormEl.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    var email = (forgotEmailEl.value || "").trim();
+    if (!email) {
+      setStatus("error", "Please enter your email address.");
+      forgotEmailEl.focus();
+      return;
+    }
+    setButtonsDisabled(true);
+    setStatus("info", "Sending password reset link to " + email + "...");
+    try {
+      var redirectUrl = /^https?:/i.test(window.location.href)
+        ? (window.location.origin + window.location.pathname)
+        : undefined;
+      var res = await sb.auth.resetPasswordForEmail(email, redirectUrl ? { redirectTo: redirectUrl } : undefined);
+      if (res.error) throw res.error;
+      setStatus("success", "Password reset link sent to " + email + ". Check your inbox and spam folder.");
+    } catch (err) {
+      setStatus("error", (err && err.message) ? err.message : "Could not send reset email.");
+    } finally {
+      setButtonsDisabled(false);
+    }
+  });
+
+  // Dedicated Set New Password recovery form
+  recFormEl.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    var pw1 = recPwEl.value || "";
+    var pw2 = recPw2El.value || "";
+    if (pw1.length < 6) {
+      setStatus("error", "Password must be at least 6 characters.");
+      recPwEl.focus();
+      return;
+    }
+    if (pw1 !== pw2) {
+      setStatus("error", "Passwords do not match. Please re-enter carefully.");
+      recPw2El.focus();
+      return;
+    }
+    setButtonsDisabled(true);
+    setStatus("info", "Updating your password...");
+    try {
+      var upRes = await sb.auth.updateUser({ password: pw1 });
+      if (upRes.error) throw upRes.error;
+      isRecoveryFlow = false;
+      var usr = (upRes.data && upRes.data.user) ? upRes.data.user : activeGateUser;
+      try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (ex) {}
+      await unlockAndMountApp(usr);
+    } catch (err) {
+      setStatus("error", (err && err.message) ? err.message : "Could not update password.");
+    } finally {
+      setButtonsDisabled(false);
     }
   });
 
@@ -992,35 +1217,15 @@
   if (btnResendMain) btnResendMain.addEventListener("click", handleResendVerification);
   if (btnResendLink) btnResendLink.addEventListener("click", handleResendVerification);
 
-  btnReset.addEventListener("click", async function() {
-    var email = (emailEl.value || "").trim();
-    if (!email) {
-      setStatus("error", "Enter your email address first, then click Forgot password.");
-      return;
-    }
-    setButtonsDisabled(true);
-    try {
-      var redirectUrl = /^https?:/i.test(window.location.href)
-        ? (window.location.origin + window.location.pathname)
-        : undefined;
-      var res = await sb.auth.resetPasswordForEmail(email, redirectUrl ? { redirectTo: redirectUrl } : undefined);
-      if (res.error) throw res.error;
-      setStatus("success", "Password reset email sent to " + email + ".");
-    } catch (err) {
-      setStatus("error", (err && err.message) ? err.message : "Could not send reset email.");
-    } finally {
-      setButtonsDisabled(false);
-    }
-  });
-
   btnRetry.addEventListener("click", boot);
   async function handleGateSignOut() {
     try { await sb.auth.signOut(); } catch (e) {}
     await clearAllBrowserUserDataForSwitch();
     activeGateUser = null;
+    isRecoveryFlow = false;
     showResendBox(false);
     setStatus("", "");
-    applyAuthMode("signup");
+    applyAuthMode("signin");
     setView("auth");
   }
   btnSignOut.addEventListener("click", handleGateSignOut);
