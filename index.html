@@ -349,7 +349,8 @@
 
         <div class="field">
           <label for="gate-email">Email Address <span class="req">*</span></label>
-          <input type="email" id="gate-email" placeholder="you@example.com" autocomplete="email" required>
+          <input type="email" id="gate-email" placeholder="you@gmail.com" autocomplete="email" required>
+          <div id="gate-email-domain-hint" style="display:none;font-size:11.5px;margin-top:5px;line-height:1.4;color:var(--muted);"></div>
         </div>
         <div class="field">
           <label for="gate-password">Password <span class="req">*</span></label>
@@ -614,6 +615,59 @@
     statusEl.textContent = msg;
   }
 
+  var emailDomainHintEl = document.getElementById("gate-email-domain-hint");
+  var TRUSTED_EMAIL_DOMAINS = [
+    "gmail.com",
+    "outlook.com",
+    "hotmail.com",
+    "live.com",
+    "yahoo.com",
+    "yahoo.co.in",
+    "icloud.com",
+    "proton.me",
+    "protonmail.com",
+    "zoho.com"
+  ];
+
+  function extractEmailDomain(rawEmail) {
+    var s = String(rawEmail || "").trim().toLowerCase();
+    var match = s.match(/^[^\s@]+@([^\s@]+\.[^\s@]+)$/);
+    return match ? match[1] : "";
+  }
+
+  function isTrustedSignupEmail(rawEmail) {
+    var dom = extractEmailDomain(rawEmail);
+    return Boolean(dom && TRUSTED_EMAIL_DOMAINS.indexOf(dom) !== -1);
+  }
+
+  function updateGateEmailDomainHint() {
+    if (!emailDomainHintEl) return;
+    if (authMode !== "signup") {
+      emailDomainHintEl.style.display = "none";
+      return;
+    }
+    emailDomainHintEl.style.display = "block";
+    var val = (emailEl.value || "").trim();
+    if (!val) {
+      emailDomainHintEl.style.color = "var(--muted)";
+      emailDomainHintEl.textContent = "Allowed providers: " + TRUSTED_EMAIL_DOMAINS.join(", ");
+      return;
+    }
+    var dom = extractEmailDomain(val);
+    if (!dom) {
+      emailDomainHintEl.style.color = "var(--muted)";
+      emailDomainHintEl.textContent = "Enter a valid email (Allowed: gmail.com, outlook.com, hotmail.com, live.com, yahoo.com, yahoo.co.in, icloud.com, proton.me, protonmail.com, zoho.com).";
+      return;
+    }
+    if (TRUSTED_EMAIL_DOMAINS.indexOf(dom) !== -1) {
+      emailDomainHintEl.style.color = "#16a34a";
+      emailDomainHintEl.textContent = "✓ Trusted email domain (@" + dom + ") verified.";
+    } else {
+      emailDomainHintEl.style.color = "#ef4444";
+      emailDomainHintEl.textContent = "✗ @" + dom + " is not accepted. Use a trusted domain: " + TRUSTED_EMAIL_DOMAINS.join(", ");
+    }
+  }
+
   function showResendBox(show) {
     if (resendBoxEl) resendBoxEl.style.display = show ? "block" : "none";
   }
@@ -635,13 +689,14 @@
       btnToggleMode.textContent = "Create New Account";
     } else {
       modeHeadingEl.textContent = "Create New Account";
-      modeSubEl.textContent = "Create your StarMock Pro ID to sync your mocks, attempts, and profile across devices.";
+      modeSubEl.textContent = "Create your StarMock Pro ID using a trusted email provider (Gmail, Outlook, Yahoo, iCloud, Proton, Zoho).";
       passEl.setAttribute("autocomplete", "new-password");
       btnPrimary.className = "btn btn-success";
       btnPrimary.textContent = "✨ Create New Account";
       switchPrefixEl.textContent = "Already have an account?";
       btnToggleMode.textContent = "Sign In";
     }
+    updateGateEmailDomainHint();
   }
 
   function setView(viewName, loaderMsg, showErrorActions) {
@@ -917,6 +972,9 @@
     applyAuthMode(authMode === "signin" ? "signup" : "signin");
   });
 
+  emailEl.addEventListener("input", updateGateEmailDomainHint);
+  emailEl.addEventListener("change", updateGateEmailDomainHint);
+
   if (btnQuickSignup) {
     btnQuickSignup.addEventListener("click", function() {
       // Keeps emailEl and passEl values pre-filled when switching after failed Sign In
@@ -961,6 +1019,12 @@
     } else {
       if (!email || password.length < 6) {
         setStatus("error", "Please enter a valid email and a password of at least 6 characters.");
+        return;
+      }
+      if (!isTrustedSignupEmail(email)) {
+        updateGateEmailDomainHint();
+        setStatus("error", "Only trusted email domains are accepted for creating new accounts: " + TRUSTED_EMAIL_DOMAINS.join(", ") + ".");
+        emailEl.focus();
         return;
       }
       setButtonsDisabled(true);
