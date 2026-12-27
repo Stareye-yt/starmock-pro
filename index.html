@@ -1278,6 +1278,122 @@
     color: #bbf7d0;
   }
 
+  /* ===== Dedicated Share Site Section (WhatsApp, Telegram, Instagram, Snapchat) ===== */
+  .share-site-card {
+    margin-top: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+  .share-site-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 6px 0 6px;
+    color: var(--text);
+  }
+  .share-site-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 20px;
+  }
+  .share-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    color: #ffffff;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    box-shadow: var(--shadow-sm);
+    font-family: inherit;
+  }
+  .share-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+  .share-btn svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+  .share-btn.wa {
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    box-shadow: 0 8px 18px rgba(37, 211, 102, 0.25);
+  }
+  .share-btn.tg {
+    background: linear-gradient(135deg, #2aabee 0%, #229ed9 100%);
+    box-shadow: 0 8px 18px rgba(34, 158, 217, 0.25);
+  }
+  .share-btn.ig {
+    background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
+    box-shadow: 0 8px 18px rgba(221, 42, 123, 0.25);
+  }
+  .share-btn.sc {
+    background: linear-gradient(135deg, #fffc00 0%, #f5e600 100%);
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 8px 18px rgba(234, 179, 8, 0.26);
+  }
+  .share-util-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .share-util-btn {
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--sub-bg);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    font-family: inherit;
+  }
+  .share-util-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .share-site-toast {
+    display: block;
+    margin-top: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    min-height: 18px;
+    color: var(--success);
+  }
+  .share-site-note {
+    font-size: 11.5px;
+    color: var(--muted-soft);
+    margin-top: 6px;
+  }
+  @media (max-width: 640px) {
+    .share-site-card { padding: 22px 14px; border-radius: 15px; }
+    .share-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .share-btn { padding: 12px 10px; font-size: 13px; }
+  }
+
   /* ===== Footer ===== */
   .site-footer {
     border-top: 1px solid var(--border);
@@ -2647,6 +2763,37 @@
           </div>
           <div class="share-toast" id="shareToast" aria-live="polite"></div>
         </div>
+
+        <!-- Dedicated Share StarMock Pro Section (WhatsApp, Telegram, Instagram, Snapchat) -->
+        <div class="share-site-card" id="share">
+          <div class="section-eyebrow" style="margin-bottom:4px;">📣 Spread the Word</div>
+          <h3>Share StarMock Pro With Friends</h3>
+          <p>Help your study group turn any PDF, book, or PYQ notes into timed bilingual CBT mock tests.</p>
+          <div class="share-grid">
+            <a class="share-btn wa" id="btn-share-wa-card" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.16 1.6 5.97L0 24l6.26-1.64a11.92 11.92 0 0 0 5.8 1.48h.01c6.58 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.49-8.41zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.85-9.93 9.85zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a class="share-btn tg" id="btn-share-tg-card" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              <span>Telegram</span>
+            </a>
+            <button type="button" class="share-btn ig" id="btn-share-ig-card" aria-label="Share on Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm9.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              <span>Instagram</span>
+            </button>
+            <button type="button" class="share-btn sc" id="btn-share-sc-card" aria-label="Share on Snapchat">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.2 2c3.02 0 5.48 2.13 5.56 5.23 0 .85-.06 1.72-.12 2.48-.02.27.14.43.37.48.27.06.66-.07.98-.22.25-.12.53-.13.78-.02.38.17.56.55.44.91-.15.45-.7.76-1.28.99-.45.18-.97.39-1.08.73-.08.25.05.54.3.9.9 1.27 2.2 2.1 3.32 2.38.34.08.53.37.47.7-.08.43-.6.77-1.56 1-.16.04-.27.2-.33.48-.07.3-.18.54-.52.54-.21 0-.49-.07-.86-.14-.46-.09-1.02-.19-1.6-.09-.56.09-1.02.45-1.57.88-.77.61-1.64 1.3-3.09 1.3h-.2c-1.45 0-2.32-.69-3.09-1.3-.55-.43-1.01-.79-1.57-.88-.58-.1-1.14 0-1.6.09-.37.07-.65.14-.86.14-.34 0-.45-.24-.52-.54-.06-.28-.17-.44-.33-.48-.96-.23-1.48-.57-1.56-1-.06-.33.13-.62.47-.7 1.12-.28 2.42-1.11 3.32-2.38.25-.36.38-.65.3-.9-.11-.34-.63-.55-1.08-.73-.58-.23-1.13-.54-1.28-.99-.12-.36.06-.74.44-.91.25-.11.53-.1.78.02.32.15.71.28.98.22.23-.05.39-.21.37-.48-.06-.76-.12-1.63-.12-2.48C6.72 4.13 9.18 2 12.2 2z"/></svg>
+              <span>Snapchat</span>
+            </button>
+          </div>
+          <div class="share-util-row">
+            <button type="button" class="share-util-btn" id="btn-share-copy-card">🔗 Copy Site Link</button>
+            <button type="button" class="share-util-btn" id="btn-share-native" style="display:none;">📤 More Apps</button>
+          </div>
+          <span class="share-site-toast" id="shareSiteToast" aria-live="polite"></span>
+          <div class="share-site-note">Instagram &amp; Snapchat copy the message and link automatically so you can paste directly in a DM or Story.</div>
+        </div>
       </div>
     </section>
   </main>
@@ -3152,29 +3299,32 @@
     ? (window.location.origin + window.location.pathname)
     : "https://stareye-yt.github.io/starmock-pro/";
   var shareToast = document.getElementById("shareToast");
-  var waBtn = document.getElementById("btn-share-whatsapp");
-  if (waBtn) {
-    var waText = "Check out StarMock Pro v5.0 — turn any book, PDF, or notes into a bilingual TCS-style CBT mock test with AI & cloud sync: " + shareUrl;
-    waBtn.href = "https://wa.me/?text=" + encodeURIComponent(waText);
-  }
-  function copySiteLink() {
-    var done = function() {
-      if (shareToast) {
-        shareToast.textContent = "✓ Site link copied! Ready to paste in your study group.";
-        setTimeout(function() { if (shareToast) shareToast.textContent = ""; }, 3500);
-      }
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(shareUrl).then(done).catch(function() {
-        fallbackCopy(done);
-      });
-    } else {
-      fallbackCopy(done);
+  var shareSiteToast = document.getElementById("shareSiteToast");
+  var shareMsg = "Check out StarMock Pro v5.0 — turn any book, PDF, or notes into a bilingual TCS-style CBT mock test with AI & cloud sync!";
+  var shareFullText = shareMsg + " " + shareUrl;
+  function showShareToast(msg) {
+    if (shareToast) {
+      shareToast.textContent = msg;
+      setTimeout(function() { if (shareToast) shareToast.textContent = ""; }, 3800);
+    }
+    if (shareSiteToast) {
+      shareSiteToast.textContent = msg;
+      setTimeout(function() { if (shareSiteToast) shareSiteToast.textContent = ""; }, 3800);
     }
   }
-  function fallbackCopy(cb) {
+  function copyText(str, msg) {
+    var done = function() { showShareToast(msg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(done).catch(function() {
+        fallbackCopyText(str, done);
+      });
+    } else {
+      fallbackCopyText(str, done);
+    }
+  }
+  function fallbackCopyText(str, cb) {
     var ta = document.createElement("textarea");
-    ta.value = shareUrl;
+    ta.value = str;
     ta.style.position = "fixed";
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
@@ -3183,9 +3333,44 @@
     document.body.removeChild(ta);
     cb();
   }
+  var waBtn = document.getElementById("btn-share-whatsapp");
+  var waCardBtn = document.getElementById("btn-share-wa-card");
+  var waHref = "https://wa.me/?text=" + encodeURIComponent(shareFullText);
+  if (waBtn) waBtn.href = waHref;
+  if (waCardBtn) waCardBtn.href = waHref;
+  var tgCardBtn = document.getElementById("btn-share-tg-card");
+  if (tgCardBtn) {
+    tgCardBtn.href = "https://t.me/share/url?url=" + encodeURIComponent(shareUrl) + "&text=" + encodeURIComponent(shareMsg);
+  }
+  var igCardBtn = document.getElementById("btn-share-ig-card");
+  if (igCardBtn) {
+    igCardBtn.addEventListener("click", function() {
+      copyText(shareFullText, "✓ Message & link copied! Opening Instagram — paste in DM or Story.");
+      try { window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer"); } catch (e) {}
+    });
+  }
+  var scCardBtn = document.getElementById("btn-share-sc-card");
+  if (scCardBtn) {
+    scCardBtn.addEventListener("click", function() {
+      copyText(shareFullText, "✓ Message & link copied! Opening Snapchat — paste into your chat or Snap.");
+      try { window.open("https://www.snapchat.com/", "_blank", "noopener,noreferrer"); } catch (e) {}
+    });
+  }
+  var nativeShareBtn = document.getElementById("btn-share-native");
+  if (nativeShareBtn && typeof navigator.share === "function") {
+    nativeShareBtn.style.display = "inline-block";
+    nativeShareBtn.addEventListener("click", function() {
+      navigator.share({ title: "StarMock Pro v5.0", text: shareMsg, url: shareUrl }).catch(function() {});
+    });
+  }
+  function copySiteLink() {
+    copyText(shareUrl, "✓ Site link copied! Ready to paste in your study group.");
+  }
   var copyBtn = document.getElementById("btn-share-copy");
+  var copyCardBtn = document.getElementById("btn-share-copy-card");
   var footerCopyBtn = document.getElementById("btn-footer-share");
   if (copyBtn) copyBtn.addEventListener("click", copySiteLink);
+  if (copyCardBtn) copyCardBtn.addEventListener("click", copySiteLink);
   if (footerCopyBtn) footerCopyBtn.addEventListener("click", copySiteLink);
 
   /* =========================================================================
