@@ -9,8 +9,15 @@
 <meta property="og:description" content="Turn any PDF, book, or notes into timed bilingual CBT mock tests with MathJax, SVG diagrams, mistake tags, and multi-device cloud sync.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <link rel="shortcut icon" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="StarMock Pro">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
@@ -4326,6 +4333,20 @@
     }
     if (remaining === 0) clearInterval(sweepTimer);
   }, 600);
+})();
+</script>
+<script id="starmock-pwa-register">
+(function registerStarMockPwa() {
+  window.addEventListener("beforeinstallprompt", function(ev) {
+    window.__starmockInstallPrompt = ev;
+  });
+  if (!("serviceWorker" in navigator)) return;
+  var proto = window.location.protocol;
+  var host = window.location.hostname;
+  if (proto !== "https:" && host !== "localhost" && host !== "127.0.0.1") return;
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function() {});
+  });
 })();
 </script>
 </body>
