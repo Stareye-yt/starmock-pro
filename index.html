@@ -3698,6 +3698,20 @@
       if (!appHtml || appHtml.indexOf("StarMock") === -1) {
         throw new Error("Invalid application bundle returned.");
       }
+      if (appHtml.indexOf('rel="manifest"') === -1) {
+        var pwaHeadInjection =
+          '\n<link rel="manifest" href="manifest.webmanifest">' +
+          '\n<meta name="theme-color" content="#2563eb">' +
+          '\n<meta name="mobile-web-app-capable" content="yes">' +
+          '\n<meta name="apple-mobile-web-app-capable" content="yes">' +
+          '\n<meta name="apple-mobile-web-app-status-bar-style" content="default">' +
+          '\n<meta name="apple-mobile-web-app-title" content="StarMock Pro">' +
+          '\n<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">' +
+          '\n<script>(function(){window.addEventListener("beforeinstallprompt",function(e){window.__starmockInstallPrompt=e;});if(!("serviceWorker" in navigator))return;var p=location.protocol,h=location.hostname;if(p!=="https:"&&h!=="localhost"&&h!=="127.0.0.1")return;navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(function(){});})();<\/script>\n';
+        appHtml = appHtml.replace(/<head[^>]*>/i, function(tag) {
+          return tag + pwaHeadInjection;
+        });
+      }
       document.open("text/html", "replace");
       document.write(appHtml);
       document.close();
